@@ -12,25 +12,25 @@ export default function RoboticsSectionPage() {
   const projects = getProjectsByCategory("robotics");
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
-      <Link href="/projects" className="text-sm text-black/60 hover:text-black">
+    <main className="reading">
+      <Link href="/projects" className="back">
         ← Back to projects
       </Link>
 
-      <header className="mt-8">
-        <h1 className="text-4xl font-semibold tracking-tight text-black/85">
+      <header className="list-page-head">
+        <h1 className="display">
           Robotics / Product Production
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-black/65">
+        <p>
           Physical builds and interactive systems. Most started as cardboard prototypes. My senior thesis is a haptic alarm system designed to reduce alarm fatigue in medical environments.
         </p>
       </header>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <ul className="rows">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
-      </div>
+      </ul>
     </main>
   );
 }

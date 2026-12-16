@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obadiah Bernstein</title>
+<meta name="description" content="Obadiah Bernstein: creative technologist working in robotics and immersive media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="site-name" href="index.html" aria-current="page">Obadiah Bernstein</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="../../public/Obadiah_Resume.pdf">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- The room: a walnut panel beside a cream wall, with the droid on display -->
+    <section class="room" aria-label="Introduction">
+      <div class="intro panel-walnut on-dark">
+        <p class="label">Creative technologist<br>Robotics and immersive media</p>
+        <div>
+          <h1 class="display">I create digital technology projects that immerse users in fun and creative technical spaces.</h1>
+          <p>Graduate of Chatham University in Immersive Media. Now a .NET MAUI developer and IT analyst at W.J. Beitler.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="print" aria-hidden="true"></div>
+        <p class="stage-note label">On display<br>Work in progress</p>
+        <model-viewer
+          src="../assets/droid.glb"
+          alt="Interactive 3D model of a small bipedal droid in green, white and black, with a balancing tail and a sensor head"
+          camera-controls
+          disable-zoom
+          touch-action="pan-y"
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="10deg"
+          interaction-prompt="none"
+          camera-orbit="-35deg 78deg auto"
+          tone-mapping="neutral"
+          shadow-intensity="0.55"
+          shadow-softness="0.9"
+          loading="eager">
+        </model-viewer>
+        <p class="stage-hint label" aria-hidden="true">Drag to turn</p>
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="droid-title">
+      <div class="entry-head">
+        <span class="numeral" aria-hidden="true">01</span>
+        <div>
+          <p class="label">Robotics, in progress</p>
+          <h2 class="display" id="droid-title">A little bipedal droid</h2>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>A small 3D-printed bipedal droid of my own design. It has a balancing tail, tendon-driven fingers and a sensor head built around a Raspberry Pi 5. It has no name yet.</p>
+        <a class="more" href="#">Read the build log<span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="entry-spec">
+        <dl class="spec">
+          <div><dt>Body</dt><dd>3D printed</dd></div>
+          <div><dt>Servos</dt><dd>18, bus</dd></div>
+          <div><dt>Head</dt><dd>Raspberry Pi 5</dd></div>
+          <div><dt>Fingers</dt><dd>Tendon driven</dd></div>
+          <div><dt>Colours</dt><dd>Green, white, black</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="work work--inset" aria-labelledby="haptic-title">
+      <div class="work-text">
+        <span class="numeral" aria-hidden="true">02</span>
+        <div>
+          <p class="label">Senior thesis, Chatham University</p>
+          <h2 class="display" id="haptic-title">Haptic alarm system</h2>
+          <p>A haptic alarm system to replace audio alerts in medical environments, where alarm fatigue is a real problem.</p>
+          <a class="more" href="#">See the capstone<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="work-image">
+        <img src="../../public/projects/capstone/FobsInChargingStation.jpg" alt="Haptic alarm fobs sitting in their charging station" loading="lazy">
+      </div>
+    </section>
+
+    <section class="work work--flip" aria-labelledby="beitler-title" style="margin-top: clamp(64px, 8vw, 120px);">
+      <div class="work-image">
+        <img src="../../public/projects/wj-beitler/thumb.jpg" alt="App work for W.J. Beitler" loading="lazy">
+      </div>
+      <div class="work-text panel-teal on-dark">
+        <span class="numeral" aria-hidden="true">03</span>
+        <div>
+          <p class="label">2025 to present</p>
+          <h2 class="display" id="beitler-title">.NET MAUI developer and IT analyst, W.J. Beitler</h2>
+          <p>W.J. Beitler is a trucking company. I have built two apps there that are in production.</p>
+          <a class="more" href="#">About the work<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="all-projects" aria-label="All projects">
+      <a href="projects.html">All projects<span aria-hidden="true"> &rarr;</span></a>
+      <p>Professional experience, robotics, film and one day projects.</p>
+    </section>
+
+    <section class="about" id="contact" aria-label="Contact">
+      <figure class="about-photo">
+        <img src="../../public/headshots/R5__2037.jpg" alt="Obadiah Bernstein outdoors in a plaid shirt" loading="lazy" width="800" height="1200">
+      </figure>
+      <div class="about-text">
+        <p class="label">Contact</p>
+        <p class="say">I love multimedia art, from sewing to 3D modeling.</p>
+        <ul class="contact-lines">
+          <li><span>Email</span><a href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@gmail.com</a></li>
+          <li><span>Resume</span><a href="../../public/Obadiah_Resume.pdf">Download the PDF</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Obadiah Bernstein</span>
+    <a href="projects.html">Projects</a>
+  </footer>
+
+</div>
+
+<script>
+  // The droid is the one moving thing on the page; hold it still for people who ask for less motion.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('model-viewer').removeAttribute('auto-rotate');
+  }
+</script>
+</body>
+</html>

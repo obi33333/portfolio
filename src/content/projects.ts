@@ -372,6 +372,28 @@ const PROJECTS: Project[] = [
 
   // ── Robotics / Product Production ────────────────────────────────────────────
   {
+    slug: "jenga-mimic",
+    category: "robotics",
+    title: "Jenga Mimic",
+    summary:
+      "A simulated robot arm that copies layouts of wooden bricks and rebuilds them from memory, run by a spiking neural brain of about 240,000 neurons. Built at Neuraville.",
+    tags: ["Robotics", "FEAGI", "Spiking Neural Networks", "Computer Vision", "MuJoCo", "Python", "Simulation"],
+    timeframe: "December 2026",
+    preview: { type: "image", src: "/projects/jenga-mimic/hero.jpg", alt: "Simulated robot arm placing a wooden brick" },
+    body: [],
+  },
+  {
+    slug: "home-system",
+    category: "robotics",
+    title: "Home System",
+    summary:
+      "A voice assistant called Oba that runs on my own computers, animated light shows, dashboards on three screens, and lights that dim when I raise a hand.",
+    tags: ["Home Automation", "Home Assistant", "Voice Assistant", "Local LLM", "Python", "FEAGI", "Computer Vision"],
+    timeframe: "July to November 2026",
+    preview: { type: "image", src: "/projects/home-system/echo-dashboard.png", alt: "A dashboard screen with a clock and weather, and a cartoon character rising from the bottom edge" },
+    body: [],
+  },
+  {
     slug: "capstone",
     category: "robotics",
     title: "Haptic Alarm System (Capstone)",

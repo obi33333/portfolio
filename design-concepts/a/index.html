@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obadiah Bernstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+<div class="colourbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="name" href="index.html">Obadiah Bernstein</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="../../public/Obadiah_Resume.pdf">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="intro grid" aria-label="Introduction">
+      <h1>I create digital technology projects that immerse users in fun and creative technical spaces.</h1>
+      <ul class="facts mono">
+        <li>Creative technologist</li>
+        <li>Robotics and immersive media</li>
+        <li>Chatham University, Immersive Media</li>
+        <li>W.J. Beitler, 2025 to present</li>
+      </ul>
+      <figure class="portrait">
+        <img src="../../public/headshots/R5__2037.jpg" alt="Obadiah Bernstein outdoors in a plaid shirt, with green trees behind him" width="800" height="1200">
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="droid-title">
+      <div class="section-head">
+        <span class="num">01</span>
+        <span class="mono">Work in progress</span>
+      </div>
+      <div class="droid grid">
+        <div class="stage">
+          <model-viewer
+            src="../assets/droid.glb"
+            alt="Interactive 3D model of a small green, white and black bipedal droid with a balancing tail"
+            camera-controls
+            disable-zoom
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="10deg"
+            interaction-prompt="none"
+            shadow-intensity="0"
+            touch-action="pan-y"
+            loading="eager">
+          </model-viewer>
+          <span class="fig mono">Fig. 1. Drag to turn</span>
+        </div>
+        <div class="placard">
+          <h2 id="droid-title">A little bipedal droid</h2>
+          <p>A small 3D-printed bipedal droid of my own design, with a tail for balance. It is a work in progress and does not have a name yet.</p>
+          <dl class="spec">
+            <div><dt>Body</dt><dd>3D printed. Green, white and black.</dd></div>
+            <div><dt>Tail</dt><dd>Balancing</dd></div>
+            <div><dt>Hands</dt><dd>Tendon-driven fingers</dd></div>
+            <div><dt>Head</dt><dd>Sensor head with a Raspberry Pi 5</dd></div>
+            <div><dt>Motion</dt><dd>18 bus servos</dd></div>
+          </dl>
+          <a class="button" href="#">Read the build log<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="More featured work">
+      <div class="pair grid">
+
+        <article class="entry">
+          <div class="section-head">
+            <span class="num">02</span>
+            <span class="mono">Senior thesis, Chatham University</span>
+          </div>
+          <img src="../../public/projects/capstone/FobsInChargingStation.jpg" alt="Haptic alarm fobs sitting in their charging station" loading="lazy">
+          <h2>Haptic Alarm System</h2>
+          <p>A haptic alarm system to replace audio alerts in medical environments, where alarm fatigue is a real problem.</p>
+          <a class="textlink" href="#">View the capstone<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="entry">
+          <div class="section-head">
+            <span class="num">03</span>
+            <span class="mono">2025 to present</span>
+          </div>
+          <img src="../../public/projects/wj-beitler/thumb.jpg" alt="App work for W.J. Beitler" loading="lazy">
+          <h2>.NET MAUI Developer &amp; IT Analyst, W.J. Beitler</h2>
+          <p>W.J. Beitler is a trucking company. I have built two apps there that are in production.</p>
+          <a class="textlink" href="#">View the work<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <section aria-label="All projects">
+      <a class="index-link" href="projects.html"><span>All projects</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <ul class="cats grid">
+        <li><a href="projects.html#professional"><span class="mono">01</span><span>Professional Experience</span></a></li>
+        <li><a href="projects.html#robotics"><span class="mono">02</span><span>Robotics / Product Production</span></a></li>
+        <li><a href="projects.html#film-vfx"><span class="mono">03</span><span>Film / VFX</span></a></li>
+        <li><a href="projects.html#one-day"><span class="mono">04</span><span>One Day Projects</span></a></li>
+      </ul>
+    </section>
+
+    <section class="contact grid" id="contact" aria-label="Contact">
+      <p class="mono">Contact</p>
+      <p><a class="email" href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@gmail.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="colophon mono">
+    <span>Obadiah Bernstein</span>
+    <span>I love multimedia art, from sewing to 3D modeling.</span>
+  </footer>
+
+</div>
+</body>
+</html>

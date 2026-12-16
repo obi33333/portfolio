@@ -1,180 +1,159 @@
-"use client";
-
-import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import AlbumModelLink from "@/components/AlbumModelLink";
-import HeadshotKiosk from "@/components/HeadshotKiosk";
-import { ALBUM } from "@/content/album";
+import DroidScene from "@/components/DroidScene";
 
-const ALBUM_MODEL_PARTS = [
-  "/album/model/Parts/record.glb",
-  "/album/model/Parts/recordCase.glb",
-  "/album/model/Parts/recordBag.glb",
-];
-
-// Four shots duplicated to six panels so the carousel doesn't look sparse.
-const HEADSHOTS = [
-  { src: "/headshots/R5__2023.jpg", alt: "Headshot" },
-  { src: "/headshots/R5__2028.jpg", alt: "Headshot" },
-  { src: "/headshots/R5__2037.jpg", alt: "Headshot" },
-  { src: "/headshots/R5__2100.jpg", alt: "Headshot" },
-  { src: "/headshots/R5__2023.jpg", alt: "Headshot" },
-  { src: "/headshots/R5__2037.jpg", alt: "Headshot" },
-];
+function Arrow() {
+  return <span className="arrow" aria-hidden="true">→</span>;
+}
 
 export default function Home() {
-  useEffect(() => {
-    ALBUM_MODEL_PARTS.forEach((href) => {
-      const link = document.createElement("link");
-      link.rel = "prefetch";
-      link.href = href;
-      link.as = "fetch";
-      document.head.appendChild(link);
-    });
-  }, []);
-
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-12">
-
-      <div className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:items-start">
-
-        {/* ── Left: name + hero project ── */}
-        <div className="flex flex-col gap-6">
-
-          <h1 className="text-3xl font-bold tracking-tight text-black/85">
-            Obadiah Bernstein
-          </h1>
-
-          <Link
-            href="/projects"
-            className="text-sm text-black/50 transition-colors hover:text-black"
-          >
-            View all projects →
-          </Link>
-
-          {/* Capstone hero card */}
-          <Link
-            href="/projects/capstone"
-            className="group block overflow-hidden rounded-2xl border border-black/10 bg-white/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md"
-          >
-            <div className="h-52 overflow-hidden bg-black/5">
-              <Image
-                src="/projects/capstone/FobsInChargingStation.jpg"
-                alt="Haptic Alarm System"
-                width={640}
-                height={176}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                priority
-              />
-            </div>
-            <div className="p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/45">
-                Featured Project
-              </p>
-              <h2 className="mt-1.5 text-base font-semibold tracking-tight text-black/85 group-hover:text-black">
-                Haptic Alarm System
-              </h2>
-              <p className="mt-0.5 text-xs text-black/40">Senior year thesis, Chatham University</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {["Electronics", "Physical Computing", "Prototyping", "Robotics"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-black/10 bg-white/80 px-2.5 py-1 text-xs text-black/60"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-
-          {/* WJ Beitler card */}
-          <Link
-            href="/projects/wj-beitler"
-            className="group block overflow-hidden rounded-2xl border border-black/10 bg-white/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md"
-          >
-            <div className="h-52 overflow-hidden bg-black/5">
-              <Image
-                src="/projects/wj-beitler/thumb.jpg"
-                alt="W.J. Beitler"
-                width={640}
-                height={176}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-            <div className="p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/45">
-                Professional Experience
-              </p>
-              <h2 className="mt-1.5 text-base font-semibold tracking-tight text-black/85 group-hover:text-black">
-                .NET MAUI Developer &amp; IT Analyst
-              </h2>
-              <p className="mt-0.5 text-xs text-black/40">W.J. Beitler &nbsp;·&nbsp; 2025–Present</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {[".NET MAUI", "C#", "SQL", "Mobile Development"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-black/10 bg-white/80 px-2.5 py-1 text-xs text-black/60"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-
-        </div>
-
-        {/* ── Right: headshots + album ── */}
-        <div className="flex flex-col gap-10">
+    <main>
+      {/* The room: a walnut panel beside a cream wall, with the droid on display */}
+      <section className="room" aria-label="Introduction">
+        <div className="intro panel-walnut on-dark">
+          <p className="label">
+            Creative technologist
+            <br />
+            Robotics and immersive media
+          </p>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/55">
-              Headshots
+            <h1 className="display">
+              I make robots and interactive projects that people want to play with.
+            </h1>
+            <p>
+              Solutions engineer at Neuraville, where I build brain-inspired control for robots. Also a .NET MAUI
+              developer and IT analyst at W.J. Beitler. Graduate of Chatham University in Immersive Media.
             </p>
-            <div className="mt-3">
-              <HeadshotKiosk
-                images={HEADSHOTS}
-                className="h-[300px] w-full max-w-[340px]"
-                secondsPerRevolution={90}
-              />
-            </div>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/55">
-              Album
-            </p>
-            <p className="mt-1 text-sm font-medium text-black/75">Art is an Offer</p>
-            <AlbumModelLink
-              src={ALBUM.modelSrc}
-              alt={`${ALBUM.title} model`}
-              modelHeight={380}
-            />
           </div>
         </div>
 
-      </div>
-
-      {/* ── Contact ── */}
-      <div className="mt-16 border-t border-black/8 pt-10 pb-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/55">
-              Contact
-            </p>
-            <p className="mt-2 text-base text-black/70">Feel free to reach out.</p>
+        <div className="stage">
+          <div className="print" aria-hidden="true">
+            <i className="sq-gold" />
+            <i className="sq-green" />
+            <i className="sq-white" />
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex w-fit items-center rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/80"
-          >
-            Get in touch
+          <p className="stage-note label">
+            T0-B1
+          </p>
+          <DroidScene hint="Drag to turn" />
+        </div>
+      </section>
+
+      <section className="entry" aria-labelledby="droid-title">
+        <div className="entry-head">
+          <span className="numeral" aria-hidden="true">01</span>
+          <div>
+            <p className="label">Robotics, in progress</p>
+            <h2 className="display" id="droid-title">T0-B1, a little bipedal droid</h2>
+          </div>
+        </div>
+        <div className="entry-body">
+          <p>
+            T0-B1, otherwise known as Toby, is a small 3D-printed bipedal droid of my own design. It has a balancing
+            tail, tendon-driven fingers and a sensor head built around a Raspberry Pi 5.
+          </p>
+          <Link className="more" href="/projects/t0-b1">
+            Read the build log
+            <Arrow />
           </Link>
         </div>
-        <p className="mt-6 text-xs text-black/30">Last updated May 2026</p>
-      </div>
+        <div className="entry-spec">
+          <dl className="spec">
+            <div><dt>Body</dt><dd>3D printed</dd></div>
+            <div><dt>Servos</dt><dd>18, bus</dd></div>
+            <div><dt>Head</dt><dd>Raspberry Pi 5</dd></div>
+            <div><dt>Fingers</dt><dd>Tendon driven</dd></div>
+            <div><dt>Colours</dt><dd>Green, white, black</dd></div>
+          </dl>
+        </div>
+      </section>
 
+      <section className="work work--inset" aria-labelledby="haptic-title">
+        <div className="work-text">
+          <span className="numeral" aria-hidden="true">02</span>
+          <div>
+            <p className="label">Senior thesis, Chatham University</p>
+            <h2 className="display" id="haptic-title">Haptic alarm system</h2>
+            <p>
+              A haptic alarm system to replace audio alerts in medical environments, where alarm fatigue is a real
+              problem.
+            </p>
+            <Link className="more" href="/projects/capstone">
+              See the capstone
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+        <div className="work-image">
+          <Image
+            src="/projects/capstone/FobsInChargingStation.jpg"
+            alt="Three blue haptic alarm fobs sitting in their charging dock"
+            fill
+            sizes="(max-width: 760px) 100vw, 58vw"
+          />
+        </div>
+      </section>
+
+      <section
+        className="work work--flip"
+        aria-labelledby="beitler-title"
+        style={{ marginTop: "clamp(64px, 8vw, 120px)" }}
+      >
+        <div className="work-image">
+          <Image
+            src="/projects/wj-beitler/thumb.jpg"
+            alt="A W.J. Beitler truck trailer in front of the Pittsburgh skyline"
+            fill
+            sizes="(max-width: 760px) 100vw, 58vw"
+          />
+        </div>
+        <div className="work-text panel-teal on-dark">
+          <span className="numeral" aria-hidden="true">03</span>
+          <div>
+            <p className="label">2025 to present</p>
+            <h2 className="display" id="beitler-title">.NET MAUI developer and IT analyst, W.J. Beitler</h2>
+            <p>W.J. Beitler is a trucking company. I have built two apps there that are in production.</p>
+            <Link className="more" href="/projects/wj-beitler">
+              About the work
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="all-projects" aria-label="All projects">
+        <Link href="/projects">
+          All projects<span aria-hidden="true"> →</span>
+        </Link>
+        <p>Professional experience, robotics, film and one day projects.</p>
+      </section>
+
+      <section className="about" id="contact" aria-label="Contact">
+        <figure className="about-photo">
+          <Image
+            src="/headshots/R5__2100.jpg"
+            alt="Obadiah Bernstein outdoors in a plaid shirt"
+            width={800}
+            height={1200}
+          />
+        </figure>
+        <div className="about-text">
+          <p className="label">Contact</p>
+          <p className="say">Get in touch. I like hearing what other people are building.</p>
+          <ul className="contact-lines">
+            <li>
+              <span>Email</span>
+              <a href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@gmail.com</a>
+            </li>
+            <li>
+              <span>Resume</span>
+              <a href="/Obadiah_Resume.pdf" download="Obadiah_Resume.pdf">Download the PDF</a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }
