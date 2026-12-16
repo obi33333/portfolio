@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obadiah Bernstein</title>
+<meta name="description" content="Obadiah Bernstein, creative technologist working in robotics and immersive media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html" aria-current="page">Obadiah Bernstein</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="../../public/Obadiah_Resume.pdf">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="intro">
+    <div class="wrap">
+      <h1 class="serif">I create digital technology projects that immerse users in <em>fun and creative</em> technical spaces.</h1>
+      <div class="intro-side">
+        <span class="label">Creative technologist</span>
+        <p>Robotics and immersive media. I love multimedia art, from sewing to 3D modeling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="droid" aria-labelledby="droid-title">
+    <div class="wrap">
+      <div class="stage">
+        <span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <model-viewer
+          src="../assets/droid.glb"
+          alt="3D model of a small green, white and black bipedal droid with a balancing tail"
+          camera-orbit="35deg 78deg auto"
+          camera-controls
+          disable-zoom
+          touch-action="pan-y"
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="14deg"
+          interaction-prompt="none"
+          shadow-intensity="0"
+          exposure="1"
+          loading="eager"></model-viewer>
+        <span class="stage-note stage-note--l">Fig. 01</span>
+        <span class="stage-note stage-note--r">Drag to turn</span>
+      </div>
+
+      <div class="droid-text">
+        <span class="label label--mustard">01 / Work in progress</span>
+        <h2 class="serif" id="droid-title">A little bipedal droid</h2>
+        <p>A small 3D-printed droid of my own design. It does not have a name yet.</p>
+        <dl class="spec">
+          <div><dt>Tail</dt><dd>Balancing</dd></div>
+          <div><dt>Hands</dt><dd>Tendon-driven fingers</dd></div>
+          <div><dt>Head</dt><dd>Sensor head with a Raspberry Pi 5</dd></div>
+          <div><dt>Joints</dt><dd>18 bus servos</dd></div>
+        </dl>
+        <a class="more" href="#">Read the build log<span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="work">
+
+    <section class="work-item work-item--flip" aria-labelledby="haptic-title">
+      <div class="wrap">
+        <a class="work-pic" href="#" tabindex="-1" aria-hidden="true">
+          <img src="../../public/projects/capstone/FobsInChargingStation.jpg" alt="" loading="lazy">
+        </a>
+        <div class="work-text">
+          <span class="label label--mustard">02 / Senior thesis, Chatham University</span>
+          <h2 class="serif" id="haptic-title"><a href="#">Haptic Alarm System</a></h2>
+          <p>A haptic alarm system to replace audio alerts in medical environments, where alarm fatigue is a real problem.</p>
+          <a class="more" href="#">See the capstone<span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-item" aria-labelledby="beitler-title">
+      <div class="wrap">
+        <a class="work-pic" href="#" tabindex="-1" aria-hidden="true">
+          <img src="../../public/projects/wj-beitler/thumb.jpg" alt="" loading="lazy">
+        </a>
+        <div class="work-text">
+          <span class="label label--mustard">03 / 2025 to present</span>
+          <h2 class="serif" id="beitler-title"><a href="#">.NET MAUI Developer &amp; IT Analyst, W.J. Beitler</a></h2>
+          <p>W.J. Beitler is a trucking company. I have built two apps there that are in production.</p>
+          <a class="more" href="#">See the work<span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="closing" id="contact">
+    <div class="wrap">
+      <div class="closing-cell">
+        <span class="label">More work</span>
+        <h2 class="serif"><a href="projects.html">All projects</a></h2>
+        <p>Professional work, robotics, film and VFX, one day projects, and an album made with friends.</p>
+        <p><a class="more" href="projects.html">Browse projects<span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="closing-cell">
+        <span class="label">Contact</span>
+        <h2 class="serif email"><a href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@&#8203;gmail.com</a></h2>
+        <p><a class="more" href="../../public/Obadiah_Resume.pdf">Resume (PDF)<span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Obadiah Bernstein</span>
+    <ul>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="../../public/Obadiah_Resume.pdf">Resume</a></li>
+      <li><a href="mailto:Bernsteinobadiah@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
