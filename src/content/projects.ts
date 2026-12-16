@@ -383,6 +383,17 @@ const PROJECTS: Project[] = [
     body: [],
   },
   {
+    slug: "home-system",
+    category: "robotics",
+    title: "Home System",
+    summary:
+      "A voice assistant called Oba that runs on my own computers, animated light shows, dashboards on three screens, and lights that dim when I raise a hand.",
+    tags: ["Home Automation", "Home Assistant", "Voice Assistant", "Local LLM", "Python", "FEAGI", "Computer Vision"],
+    timeframe: "July to November 2026",
+    preview: { type: "image", src: "/projects/home-system/echo-dashboard.png", alt: "A dashboard screen with a clock and weather, and a cartoon character rising from the bottom edge" },
+    body: [],
+  },
+  {
     slug: "capstone",
     category: "robotics",
     title: "Haptic Alarm System (Capstone)",
