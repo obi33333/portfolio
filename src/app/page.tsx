@@ -12,11 +12,6 @@ export default function Home() {
       {/* The room: a walnut panel beside a cream wall, with the droid on display */}
       <section className="room" aria-label="Introduction">
         <div className="intro panel-walnut on-dark">
-          <p className="label">
-            Creative technologist
-            <br />
-            Robotics and immersive media
-          </p>
           <div>
             <h1 className="display">
               I make robots and interactive projects that people want to play with.
@@ -51,22 +46,13 @@ export default function Home() {
         </div>
         <div className="entry-body">
           <p>
-            T0-B1, otherwise known as Toby, is a small 3D-printed bipedal droid of my own design. It has a balancing
-            tail, tendon-driven fingers and a sensor head built around a Raspberry Pi 5.
+            Toby is a small walking droid I am designing and building myself. That is him above. He is not
+            assembled yet: the parts are printing now, and the build log covers how the design got here.
           </p>
           <Link className="more" href="/projects/t0-b1">
             Read the build log
             <Arrow />
           </Link>
-        </div>
-        <div className="entry-spec">
-          <dl className="spec">
-            <div><dt>Body</dt><dd>3D printed</dd></div>
-            <div><dt>Servos</dt><dd>18, bus</dd></div>
-            <div><dt>Head</dt><dd>Raspberry Pi 5</dd></div>
-            <div><dt>Fingers</dt><dd>Tendon driven</dd></div>
-            <div><dt>Colours</dt><dd>Green, white, black</dd></div>
-          </dl>
         </div>
       </section>
 
@@ -127,7 +113,6 @@ export default function Home() {
         <Link href="/projects">
           All projects<span aria-hidden="true"> →</span>
         </Link>
-        <p>Professional experience, robotics, film and one day projects.</p>
       </section>
 
       <section className="about" id="contact" aria-label="Contact">

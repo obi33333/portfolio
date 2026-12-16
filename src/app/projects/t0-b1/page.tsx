@@ -5,7 +5,7 @@ import DroidScene from "@/components/DroidScene";
 
 export const metadata: Metadata = {
   title: "T0-B1 | Obadiah Bernstein",
-  description: "T0-B1, otherwise known as Toby: a small 3D-printed bipedal droid of my own design. A build log of the design work so far.",
+  description: "T0-B1, otherwise known as Toby: a small walking droid I am designing and building. A build log of the design work so far.",
 };
 
 function Figure({ src, alt, width, height, caption }: { src: string; alt: string; width: number; height: number; caption: string }) {
@@ -134,8 +134,7 @@ export default function DroidPage() {
         <p className="label">Robotics, in progress</p>
         <h1 className="display">T0-B1</h1>
         <p className="lede">
-          Otherwise known as Toby. A small 3D-printed bipedal droid of my own design, with a balancing tail,
-          tendon-driven fingers and a sensor head built around a Raspberry Pi 5.
+          Otherwise known as Toby. A small walking droid I am designing and building myself.
         </p>
       </header>
 
@@ -146,19 +145,10 @@ export default function DroidPage() {
       <p className="caption">Drag sideways to turn him, drag down to make him crouch, click for a wave, and stroke his head. Every movement is a real joint on the robot, inside its real limits.</p>
 
       <div className="prose reading-inner">
-        <dl className="spec">
-          <div><dt>Status</dt><dd>Designed, parts printing, not yet assembled</dd></div>
-          <div><dt>Servos</dt><dd>34</dd></div>
-          <div><dt>Printed parts</dt><dd>163, in PETG and TPU</dd></div>
-          <div><dt>Weight</dt><dd>About 2.3 kg in CAD, not yet weighed</dd></div>
-          <div><dt>Computer</dt><dd>Raspberry Pi 5 in the head</dd></div>
-          <div><dt>Battery</dt><dd>4 cells in the tail</dd></div>
-          <div><dt>Legs</dt><dd>Open Duck Mini v2</dd></div>
-        </dl>
-
         <p>
           Toby is not built yet. The model above is the real design, down to every screw hole, and the final parts
-          started printing on 14 December 2026. So far I have printed and tested hands and a set of test pieces.
+          started printing on 14 December 2026. He has 34 servos and 163 printed parts, and weighs about 2.3 kg in
+          the model. So far I have printed and tested hands and a set of test pieces.
           Walking has only been tried in simulation.
         </p>
         <p>
