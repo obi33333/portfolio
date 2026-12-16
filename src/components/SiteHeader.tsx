@@ -1,37 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-[#d9d3c8]">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 h-14">
-        <Link
-          href="/"
-          className="text-sm font-semibold tracking-tight text-black/85 hover:text-black"
-        >
-          Home
-        </Link>
+  const pathname = usePathname();
+  const current = (href: string) =>
+    (href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined;
 
-        <nav className="flex items-center gap-7 text-sm text-black/60">
-          <Link href="/projects" className="hover:text-black transition-colors">
-            Projects
-          </Link>
-          <Link href="/about" className="hover:text-black transition-colors">
-            About
-          </Link>
-          <a
-            href="/Obadiah_Resume.pdf"
-            download="Obadiah_Resume.pdf"
-            className="hover:text-black transition-colors"
-          >
-            Resume
-          </a>
-          <Link href="/contact" className="hover:text-black transition-colors">
-            Contact
-          </Link>
-        </nav>
-      </div>
+  return (
+    <header className="site-header">
+      <Link className="site-name" href="/" aria-current={current("/")}>
+        Obadiah Bernstein
+      </Link>
+      <nav className="site-nav" aria-label="Main">
+        <ul>
+          <li>
+            <Link href="/projects" aria-current={current("/projects")}>Projects</Link>
+          </li>
+          <li>
+            <Link href="/about" aria-current={current("/about")}>About</Link>
+          </li>
+          <li>
+            <a href="/Obadiah_Resume.pdf" download="Obadiah_Resume.pdf">Resume</a>
+          </li>
+          <li>
+            <Link href="/contact" aria-current={current("/contact")}>Contact</Link>
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 }
