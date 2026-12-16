@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
@@ -37,7 +36,6 @@ export default function RootLayout({
           {children}
           <footer className="site-footer mt-auto">
             <span>Obadiah Bernstein</span>
-            <Link href="/projects">Projects</Link>
           </footer>
         </div>
       </body>
