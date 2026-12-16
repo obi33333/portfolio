@@ -12,25 +12,25 @@ export default function FilmVfxSectionPage() {
   const projects = getProjectsByCategory("film-vfx");
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
-      <Link href="/projects" className="text-sm text-black/60 hover:text-black">
+    <main className="reading">
+      <Link href="/projects" className="back">
         ← Back to projects
       </Link>
 
-      <header className="mt-8">
-        <h1 className="text-4xl font-semibold tracking-tight text-black/85">
+      <header className="list-page-head">
+        <h1 className="display">
           Film / VFX
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-black/65">
+        <p>
           Short films, VFX composites, and video installations. Mostly Blender and TouchDesigner, with some multi-screen and live-routed work mixed in.
         </p>
       </header>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <ul className="rows">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
-      </div>
+      </ul>
     </main>
   );
 }

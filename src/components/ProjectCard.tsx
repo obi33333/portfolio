@@ -5,34 +5,25 @@ import Image from "next/image";
 import { useRef } from "react";
 import type { Project } from "@/content/projects";
 
-function CardMedia({ project }: { project: Project }) {
+function RowMedia({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const preview = project.preview;
+  if (!preview) return <div className="row-media" />;
 
-  if (!project.preview) return null;
-
-  if (project.preview.type === "gif") {
+  if (preview.type === "gif") {
     return (
-      <div className="h-44 overflow-hidden bg-black/5">
-        <video
-          src={project.preview.src}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          loop
-        />
+      <div className="row-media">
+        <video src={preview.src} autoPlay muted playsInline preload="auto" loop />
       </div>
     );
   }
 
-  if (project.preview.type === "video") {
+  if (preview.type === "video") {
     return (
-      <div className="h-44 overflow-hidden bg-black/5">
+      <div className="row-media">
         <video
           ref={videoRef}
-          src={project.preview.src}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          src={preview.src}
           muted
           playsInline
           preload="metadata"
@@ -50,56 +41,25 @@ function CardMedia({ project }: { project: Project }) {
   }
 
   return (
-    <div className="h-44 overflow-hidden bg-black/5">
-      <Image
-        src={project.preview.src}
-        alt={project.preview.alt ?? project.title}
-        width={480}
-        height={176}
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-      />
+    <div className="row-media">
+      <Image src={preview.src} alt="" width={416} height={260} />
     </div>
   );
 }
 
+/** One project as a list row: thumbnail, title, summary. Use inside <ul className="rows">. */
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group block overflow-hidden rounded-2xl border border-black/10 bg-white/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md"
-    >
-      <CardMedia project={project} />
-
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-base font-semibold tracking-tight text-black/85 group-hover:text-black">
-              {project.title}
-            </h3>
-            {project.timeframe && (
-              <p className="mt-1 text-xs text-black/45">{project.timeframe}</p>
-            )}
-          </div>
-          <span className="shrink-0 text-black/30 transition-colors group-hover:text-black/60">
-            →
-          </span>
+    <li>
+      <Link className="row" href={`/projects/${project.slug}`}>
+        <RowMedia project={project} />
+        <div>
+          <h3>{project.title}</h3>
+          {project.timeframe && <p className="when">{project.timeframe}</p>}
+          <p className="sum">{project.summary}</p>
         </div>
-
-        <p className="mt-3 text-sm leading-6 text-black/65">{project.summary}</p>
-
-        {project.tags.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.tags.slice(0, 5).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-black/10 bg-white/80 px-2.5 py-1 text-xs text-black/60"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </Link>
+        <span className="go" aria-hidden="true">→</span>
+      </Link>
+    </li>
   );
 }

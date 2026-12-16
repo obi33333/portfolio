@@ -134,6 +134,8 @@ export default function AlbumScene() {
         const h = container.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
+        // Phones only: step the camera back so the album fits the width. Wider screens are untouched.
+        camera.position.z = w < 760 ? 5 * Math.max(1, 0.88 / camera.aspect) : 5;
         camera.updateProjectionMatrix();
       };
 

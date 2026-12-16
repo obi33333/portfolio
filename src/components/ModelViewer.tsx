@@ -26,6 +26,8 @@ type Props = {
   shadowSoftness?: number;
   exposure?: number;
   interactionPrompt?: "auto" | "none";
+  toneMapping?: "neutral" | "aces" | "agx";
+  touchAction?: "pan-y" | "pan-x" | "none";
   onPointerDown?: React.PointerEventHandler<HTMLElement>;
   onPointerMove?: React.PointerEventHandler<HTMLElement>;
   onPointerUp?: React.PointerEventHandler<HTMLElement>;
@@ -55,6 +57,8 @@ export default function ModelViewer({
   shadowSoftness = 0,
   exposure = 1,
   interactionPrompt = "auto",
+  toneMapping,
+  touchAction,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -85,6 +89,8 @@ export default function ModelViewer({
   if (cameraControls) props["camera-controls"] = true;
   if (autoRotate) props["auto-rotate"] = true;
   if (disableZoom) props["disable-zoom"] = true;
+  if (toneMapping) props["tone-mapping"] = toneMapping;
+  if (touchAction) props["touch-action"] = touchAction;
   if (cameraOrbit) props["camera-orbit"] = cameraOrbit;
   if (minCameraOrbit) props["min-camera-orbit"] = minCameraOrbit;
   if (maxCameraOrbit) props["max-camera-orbit"] = maxCameraOrbit;

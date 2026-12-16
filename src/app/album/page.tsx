@@ -12,20 +12,20 @@ export default function AlbumPage() {
     <main className="relative flex-1">
       {/* Title overlay — top center */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none select-none text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/40">
+        <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-black/60">
           Album
         </p>
-        <h1 className="mt-1 text-lg font-semibold tracking-tight text-black/65">
+        <h1 className="mt-1 font-sans text-lg font-semibold tracking-tight text-black/80">
           {ALBUM.title}
         </h1>
       </div>
 
       {/* Back link — top-right corner */}
       <Link
-        href="/"
-        className="absolute top-4 right-6 z-10 text-xs text-black/35 hover:text-black/70 transition-colors"
+        href="/projects"
+        className="absolute top-4 right-6 z-10 font-sans text-sm text-black/60 hover:text-black transition-colors"
       >
-        ← Back
+        ← Projects
       </Link>
 
       <AlbumScene />

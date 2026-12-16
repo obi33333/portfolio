@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import ProjectCard from "@/components/ProjectCard";
 import type { Project } from "@/content/projects";
 
@@ -11,13 +12,25 @@ type Category = {
   summary: string;
 };
 
+type Pinned = {
+  title: string;
+  label: string;
+  text: string;
+  href: string;
+  linkLabel: string;
+  cover: string;
+  coverAlt: string;
+};
+
 type Props = {
   projects: Project[];
   categories: Category[];
+  pinned: Pinned;
 };
 
-export default function ProjectsSearch({ projects, categories }: Props) {
+export default function ProjectsSearch({ projects, categories, pinned }: Props) {
   const [activeTags, setActiveTags] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useState(false);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -43,111 +56,91 @@ export default function ProjectsSearch({ projects, categories }: Props) {
 
   return (
     <>
-      {/* Category nav — hidden while filtering */}
-      {!isFiltering && (
-        <nav className="mt-8 flex flex-wrap gap-3 text-sm">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/projects/${cat.slug}`}
-              className="rounded-full border border-black/10 bg-white/60 px-4 py-2 text-black/70 transition hover:border-black/20 hover:bg-white/80 hover:text-black"
-            >
-              {cat.title}
-            </Link>
-          ))}
-        </nav>
-      )}
-
-      {/* Tag filter */}
-      <div className="mt-6">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-black/40">
-          Filter by tag
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {allTags.map((tag) => {
-            const active = activeTags.has(tag);
-            return (
-              <button
-                key={tag}
-                onClick={() => toggleTag(tag)}
-                className={[
-                  "rounded-full px-3 py-1 text-xs font-medium transition",
-                  active
-                    ? "bg-black/85 text-white"
-                    : "border border-black/10 bg-white/60 text-black/60 hover:border-black/25 hover:text-black",
-                ].join(" ")}
-              >
-                {tag}
-              </button>
-            );
-          })}
-          {isFiltering && (
+      <div className="filter">
+        <button
+          type="button"
+          className="filter-toggle label"
+          aria-expanded={open}
+          aria-controls="filter-tags"
+          onClick={() => setOpen((o) => !o)}
+        >
+          Filter by tag{activeTags.size > 0 ? ` (${activeTags.size})` : ""}
+          <span aria-hidden="true">{open ? " −" : " +"}</span>
+        </button>
+        <div className="filter-tags" id="filter-tags" hidden={!open}>
+          {allTags.map((tag) => (
             <button
-              onClick={() => setActiveTags(new Set())}
-              className="rounded-full px-3 py-1 text-xs text-black/40 hover:text-black transition"
+              key={tag}
+              type="button"
+              aria-pressed={activeTags.has(tag)}
+              onClick={() => toggleTag(tag)}
             >
+              {tag}
+            </button>
+          ))}
+          {isFiltering && (
+            <button type="button" className="clear" onClick={() => setActiveTags(new Set())}>
               Clear all ×
             </button>
           )}
         </div>
       </div>
 
-      {/* Results */}
       {isFiltering ? (
-        <div className="mt-8">
-          <p className="mb-5 text-sm text-black/45">
-            {filteredProjects.length} project{filteredProjects.length !== 1 ? "s" : ""} matching{" "}
-            <span className="font-medium text-black/65">{[...activeTags].join(", ")}</span>
+        <section className="results" aria-live="polite">
+          <p>
+            {filteredProjects.length} project{filteredProjects.length !== 1 ? "s" : ""} tagged{" "}
+            {[...activeTags].join(", ")}
           </p>
-          {filteredProjects.length === 0 ? (
-            <p className="text-sm text-black/40">No projects match the selected tags.</p>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.length > 0 && (
+            <ul className="rows">
               {filteredProjects.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
-            </div>
+            </ul>
           )}
-        </div>
+        </section>
       ) : (
-        <div className="mt-10 space-y-8">
-          {categories.map((cat) => {
+        <>
+          <section className="pinned" aria-labelledby="pinned-title">
+            <div className="pinned-cover">
+              <Image src={pinned.cover} alt={pinned.coverAlt} width={840} height={840} priority />
+            </div>
+            <div className="pinned-text panel-walnut on-dark">
+              <p className="label">{pinned.label}</p>
+              <div>
+                <h2 className="display" id="pinned-title">{pinned.title}</h2>
+                <p>{pinned.text}</p>
+                <Link className="more" href={pinned.href}>
+                  {pinned.linkLabel}
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {categories.map((cat, i) => {
             const catProjects = projects.filter((p) => p.category === cat.slug);
             return (
-              <section
-                key={cat.slug}
-                id={cat.slug}
-                className="scroll-mt-28 rounded-[2rem] border border-black/10 bg-white/80 p-7 shadow-sm"
-              >
-                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                  <div className="max-w-2xl">
-                    <h2 className="text-2xl font-semibold tracking-tight text-black/85">
+              <section key={cat.slug} id={cat.slug} className="category scroll-mt-8">
+                <div className="category-head">
+                  <span className="numeral" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <h2>
+                    <Link href={`/projects/${cat.slug}`} className="no-underline hover:underline">
                       {cat.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-black/65">{cat.summary}</p>
-                  </div>
-                  <Link
-                    href={`/projects/${cat.slug}`}
-                    className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-white/70 px-5 py-2.5 text-sm font-medium text-black/70 transition hover:border-black/25 hover:text-black"
-                  >
-                    View all <span aria-hidden>→</span>
-                  </Link>
+                    </Link>
+                  </h2>
+                  <p>{cat.summary}</p>
                 </div>
-
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {catProjects.slice(0, 3).map((project) => (
+                <ul className="rows">
+                  {catProjects.map((project) => (
                     <ProjectCard key={project.slug} project={project} />
                   ))}
-                </div>
-                {catProjects.length > 3 && (
-                  <p className="mt-4 text-xs text-black/45">
-                    +{catProjects.length - 3} more in this section
-                  </p>
-                )}
+                </ul>
               </section>
             );
           })}
-        </div>
+        </>
       )}
     </>
   );
