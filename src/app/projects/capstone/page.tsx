@@ -21,124 +21,69 @@ const TAGS = [
   "SQL",
 ];
 
-function InlineImage({
-  src,
-  alt,
-  caption,
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-}) {
+function InlineImage({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   return (
-    <figure className="my-8">
-      <div className="overflow-hidden rounded-xl border border-black/10">
-        <Image
-          src={src}
-          alt={alt}
-          width={800}
-          height={500}
-          className="w-full object-cover"
-        />
+    <figure>
+      <div className="media-frame is-image">
+        <Image src={src} alt={alt} width={1200} height={750} />
       </div>
-      {caption && (
-        <figcaption className="mt-2 text-center text-xs text-black/45">
-          {caption}
-        </figcaption>
-      )}
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
 
-function InlineVideo({
-  src,
-  caption,
-}: {
-  src: string;
-  caption?: string;
-}) {
+function InlineVideo({ src, caption }: { src: string; caption?: string }) {
   return (
-    <figure className="my-8">
-      <div className="overflow-hidden rounded-xl border border-black/10 bg-black w-fit mx-auto">
-        <video
-          src={src}
-          className="mx-auto block max-h-[65vh] w-auto max-w-full"
-          controls
-          playsInline
-          preload="metadata"
-          muted
-        />
+    <figure>
+      <div className="media-frame">
+        <video src={src} controls playsInline preload="metadata" muted />
       </div>
-      {caption && (
-        <figcaption className="mt-2 text-center text-xs text-black/45">
-          {caption}
-        </figcaption>
-      )}
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
 
 function SectionHeading({ children }: { children: ReactNode }) {
-  return (
-    <h2 className="mt-12 mb-4 text-xl font-semibold tracking-tight text-black/80">
-      {children}
-    </h2>
-  );
+  return <h2>{children}</h2>;
 }
 
 function Divider() {
-  return <hr className="my-10 border-black/10" />;
+  return null;
 }
 
 export default function CapstonePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-12">
-      <Link
-        href="/projects/robotics"
-        className="text-sm text-black/55 transition-colors hover:text-black"
-      >
+    <main className="reading">
+      <Link href="/projects/robotics" className="back">
         ← Robotics / Product Production
       </Link>
 
-      <header className="mt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-black/55">
-          Robotics / Product Production
+      <header className="reading-head reading-inner">
+        <p className="label">Robotics / Product Production</p>
+        <h1 className="display">Haptic Alarms</h1>
+        <p className="when">Senior year thesis, Chatham University</p>
+
+        <p className="facts">
+          <span><b>Type:</b> Capstone: hardware, firmware, full-stack software</span>
+          <span><b>Timeline:</b> Two semesters</span>
+          <span><b>Status:</b> Functional prototype</span>
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-black/85">
-          Haptic Alarms
-        </h1>
-        <p className="mt-2 text-sm text-black/45">Senior year thesis, Chatham University</p>
 
-        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-black/55">
-          <span><span className="font-medium text-black/70">Type:</span> Capstone — Hardware, Firmware, Full-Stack Software</span>
-          <span><span className="font-medium text-black/70">Timeline:</span> Two Semesters</span>
-          <span><span className="font-medium text-black/70">Status:</span> Functional Prototype</span>
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-2">
+        <ul className="tags">
           {TAGS.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-black/10 bg-white/80 px-2.5 py-1 text-xs text-black/60"
-            >
-              {tag}
-            </span>
+            <li key={tag}>{tag}</li>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-5 flex flex-wrap gap-3 text-sm">
-          <a
-            href="/projects/capstone/presentation.pdf"
-            className="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-black/70 transition hover:border-black/20 hover:text-black"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Presentation ↗
+        <div className="links">
+          <a className="more" href="/projects/capstone/presentation.pdf" target="_blank" rel="noreferrer">
+            Presentation
+            <span className="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </header>
 
-      <article className="mt-10 text-base leading-7 text-black/70">
+      <article className="prose reading-inner">
         <InlineImage
           src="/projects/capstone/FobsInChargingStation.jpg"
           alt="Three blue fobs sitting in their 3D-printed charging dock"
@@ -148,7 +93,7 @@ export default function CapstonePage() {
           I spent the last two semesters researching, designing, and building a system I hope shows
           promise in improving medical spaces. Specifically, the NICU.
         </p>
-        <p className="mt-4">
+        <p>
           The NICU, or neonatal intensive care unit, is a dedicated medical space for newborn infants
           who are born ill, prematurely, or with health conditions that require constant care. A
           patient&rsquo;s stay can range from a few days to several months. It is a stressful,
@@ -168,19 +113,19 @@ export default function CapstonePage() {
           0.1% of the general pediatric population. Parents are affected too, frequently experiencing
           significant stress and in some cases PTSD.
         </p>
-        <p className="mt-4">
+        <p>
           But the noise problem has a second dimension that I found even more interesting: it
           undermines the very system it is part of. Studies estimate that 72 to 99% of all patient
           monitoring alarms are either technically false or clinically irrelevant. When nearly every
           alarm is a false alarm, nurses stop hearing the ones that matter. This is alarm fatigue,
           and it is well-documented as a contributor to medical errors and reduced staff performance.
         </p>
-        <p className="mt-4">
+        <p>
           There is a real paradox here. Manufacturers design the loudest possible alarms to reduce
           liability if an alert is missed. In doing so, they create an environment where critical
           alerts are more likely to be missed. I found this problem genuinely worth trying to solve.
         </p>
-        <p className="mt-4">
+        <p>
           The path forward, as I saw it, had three parts: allow nurses to fine tune monitoring
           equipment to meet patient needs, give nurses remote access to live patient monitoring data,
           and reduce sonic disturbances in the space while still communicating accurate alarm data.
@@ -196,7 +141,7 @@ export default function CapstonePage() {
           to everyone, all the time. What if alarms were delivered directly and silently to the one
           nurse responsible for that patient, with a sonic fallback only if no one responds?
         </p>
-        <p className="mt-4">
+        <p>
           My idea is a personalized, lightweight wearable device that alerts nurses of alarms
           directly. I call it a fob. The workflow is designed for the grab-and-go pace of the NICU:
           nurses arrive at the start of their shift, pick up a fob, sign in on a dedicated computer,
@@ -217,7 +162,7 @@ export default function CapstonePage() {
           manufacturer can be held responsible. The industry response has been to make alarms as loud
           and unavoidable as possible, which paradoxically contributes to the fatigue problem.
         </p>
-        <p className="mt-4">
+        <p>
           Mallory SonarAlert, a medical alarm component manufacturer, acknowledged in their own
           documentation that the proliferation of audible alarms causes concern about auditory
           overload, but that without industry-wide guidance, manufacturers have continued developing
@@ -225,7 +170,7 @@ export default function CapstonePage() {
           designer. It suggests that a well-designed, standardized solution could be something
           companies are interested in.
         </p>
-        <p className="mt-4">
+        <p>
           The relevant standard is IEC 60601-1-8, which governs alarm systems in medical electrical
           equipment. It classifies alarms by priority, defines acceptable frequency ranges and sound
           levels, and restricts compliant alarms to one of only four fundamental frequencies.
@@ -245,13 +190,13 @@ export default function CapstonePage() {
           After interviewing nurses and designers, I pivoted to a key-fob form factor that could clip
           to a lanyard or pocket and stay out of the way.
         </p>
-        <p className="mt-4">A few design priorities shaped the fob:</p>
-        <p className="mt-4">
+        <p>A few design priorities shaped the fob:</p>
+        <p>
           The device needs to feel unencumbering. I used magnetic USB-C connectors so fobs drop into
           the charging dock without any fiddling and pull out just as easily. Battery life is sized
           to last a full 12-hour shift.
         </p>
-        <p className="mt-4">
+        <p>
           The display auto-orients using an MPU-6050 gyroscope and accelerometer, so the screen
           always reads correctly no matter how the fob is being held or worn.
         </p>
@@ -267,7 +212,7 @@ export default function CapstonePage() {
           other components. They vibrate without creating a sonic disturbance but are strong enough
           to be clearly noticed.
         </p>
-        <p className="mt-4">
+        <p>
           The outside of the device is coated in silicone, which is non-porous and easy to clean,
           meeting basic sanitation requirements for a medical environment.
         </p>
@@ -301,7 +246,7 @@ export default function CapstonePage() {
           medical devices and call it a day. But for the purposes of this prototype, they demonstrate
           the detection layer of the pipeline.
         </p>
-        <p className="mt-4">
+        <p>
           Each listener is a Wi-Fi-connected ESP32 paired with a sound sensor, housed in a
           3D-printed enclosure lined with layers of sound dampening material: outer fabric,
           closed-cell foam, and ceramic fiber insulation. This reduces false positives from ambient
@@ -320,21 +265,21 @@ export default function CapstonePage() {
         <SectionHeading>The Software</SectionHeading>
 
         <p>The backend is a REST API connected to a SQL database with four tables.</p>
-        <p className="mt-4">
-          The <span className="font-medium text-black/80">Users</span> table stores credentials,
+        <p>
+          The <b>Users</b> table stores credentials,
           which the sign-in page validates against. The{" "}
-          <span className="font-medium text-black/80">RoomAssignment</span> table tracks which rooms
+          <b>RoomAssignment</b> table tracks which rooms
           each nurse is responsible for and whether their session is active.{" "}
-          <span className="font-medium text-black/80">NoiseLogs</span> records every detected alarm
+          <b>NoiseLogs</b> records every detected alarm
           with a timestamp, room number, and a flag indicating whether an active user is assigned to
-          that room. <span className="font-medium text-black/80">FobSessions</span> tracks which
+          that room. <b>FobSessions</b> tracks which
           device ID is linked to which user for a given shift.
         </p>
-        <p className="mt-4">
+        <p>
           The fob polls the API continuously. When a new entry appears in NoiseLogs for a room in
           its active assignment, it triggers the haptic motors and updates the display immediately.
         </p>
-        <p className="mt-4">
+        <p>
           The sign-in website is intentionally simple. I noticed that most medical software leans
           heavily into cold blue and gray tones, which makes sense for sterility but does not do much
           for the people who have to use it all day. I designed the site with calming green tones and
@@ -352,26 +297,26 @@ export default function CapstonePage() {
           and haptic feedback work as intended. Within the scope of two semesters, I think that is a
           fair amount to accomplish.
         </p>
-        <p className="mt-4">
+        <p>
           That said, I am clear-eyed about the gaps. The fob casing needs to get smaller. The
           silicone coating is DIY and does not meet medical-grade standards. I would want custom PCBs
           to replace the hand-wired breakout boards, stronger haptic motors, and real medical API
           connections in place of the listener devices. I would also want to conduct proper playtests
           with nurses in the field and iterate from there.
         </p>
-        <p className="mt-4">
+        <p>
           If I were starting over with what I know now, I would redesign the hardware from the
           ground up. But that is how prototyping works, and I think the foundation here is worth
           building on.
         </p>
-        <p className="mt-4">
+        <p>
           If you work in healthcare technology, medical device manufacturing, or NICU nursing and
           this project interests you, I would love to hear from you.
         </p>
 
         <Divider />
 
-        <p className="text-sm text-black/45 italic">
+        <p className="note">
           Built with: ESP32, Arduino framework, SQL, REST API, HTML / CSS / JS
         </p>
       </article>

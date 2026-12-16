@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: "Obadiah Bernstein | Portfolio",
   description:
-    "Portfolio of Obadiah Bernstein — immersive media, creative technology, and digital projects.",
+    "Portfolio of Obadiah Bernstein: robotics, creative technology and immersive media.",
 };
 
 export default function RootLayout({
@@ -27,15 +29,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${instrument.variable} ${newsreader.variable} h-full scroll-smooth antialiased`}
     >
-      <head>
-        {/* Preload album model so it's already in cache when the home page renders */}
-        <link rel="preload" href="/album/model/ALBUM.glb" as="fetch" crossOrigin="anonymous" />
-      </head>
       <body className="min-h-full flex flex-col">
-        <SiteHeader />
-        {children}
+        <div className="page flex w-full flex-1 flex-col">
+          <SiteHeader />
+          {children}
+          <footer className="site-footer mt-auto">
+            <span>Obadiah Bernstein</span>
+            <Link href="/projects">Projects</Link>
+          </footer>
+        </div>
       </body>
     </html>
   );
