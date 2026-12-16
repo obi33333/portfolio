@@ -354,18 +354,15 @@ export default function DroidPage() {
         </p>
 
         <h2>Still to do</h2>
-        <p>
-          I am still printing, and three plates are waiting on a charger board that has not arrived. Then I build
-          him and find out what he actually weighs, how long the battery lasts and
-          whether the hands can hold anything.
-        </p>
-        <p>
-          I already know some leg poses hit the tail, so those joint limits have to come in. None of the control
-          software has run on the real robot yet.
-        </p>
-        <p>
-          I have spent well over $1,000 on this so far. The plan was $500.
-        </p>
+        <ul>
+          <li>Finish printing. Three plates are waiting on a charger board that has not arrived.</li>
+          <li>Assemble him.</li>
+          <li>Weigh him, and measure current draw and battery life.</li>
+          <li>Test how well the hands grip.</li>
+          <li>Tighten the leg limits. Some leg poses still touch the tail.</li>
+          <li>Run the control software on the real robot for the first time.</li>
+        </ul>
+        <p>I have spent well over $1,000 on this so far. The plan was $500.</p>
       </div>
     </main>
   );

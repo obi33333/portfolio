@@ -30,6 +30,7 @@ type Props = {
 
 export default function ProjectsSearch({ projects, categories, pinned }: Props) {
   const [activeTags, setActiveTags] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useState(false);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -56,8 +57,17 @@ export default function ProjectsSearch({ projects, categories, pinned }: Props) 
   return (
     <>
       <div className="filter">
-        <p className="label">Filter by tag</p>
-        <div className="filter-tags">
+        <button
+          type="button"
+          className="filter-toggle label"
+          aria-expanded={open}
+          aria-controls="filter-tags"
+          onClick={() => setOpen((o) => !o)}
+        >
+          Filter by tag{activeTags.size > 0 ? ` (${activeTags.size})` : ""}
+          <span aria-hidden="true">{open ? " −" : " +"}</span>
+        </button>
+        <div className="filter-tags" id="filter-tags" hidden={!open}>
           {allTags.map((tag) => (
             <button
               key={tag}

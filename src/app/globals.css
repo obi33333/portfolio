@@ -48,7 +48,7 @@ a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 .on-dark a:focus-visible { outline-color: var(--cream); }
 
-.page { max-width: 1440px; margin: 0 auto; }
+.page { max-width: 2200px; margin: 0 auto; }
 
 /* ---------- Type ---------- */
 
@@ -126,7 +126,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 .room {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  min-height: min(780px, calc(100vh - 72px));
+  min-height: min(920px, calc(100vh - 72px));
 }
 
 .panel-walnut { background: var(--walnut); color: var(--cream); }
@@ -140,7 +140,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
   padding: clamp(28px, 3.4vw, 48px) var(--pad) clamp(36px, 4.4vw, 64px);
 }
 
-.intro h1 { font-size: clamp(2rem, 3.25vw, 3rem); }
+.intro h1 { font-size: clamp(2rem, 3.25vw, 3.9rem); }
 .intro p { margin-top: 28px; max-width: 30em; }
 
 /* The wall the droid stands against */
@@ -369,8 +369,13 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 .row:hover .go { color: var(--cognac-deep); transform: translateX(4px); }
 
 /* Tag filter: plain text toggles */
-.filter { padding: 0 var(--pad) clamp(32px, 4vw, 56px); font-family: var(--sans); }
-.filter .label { color: var(--walnut); margin-bottom: 12px; }
+.filter { padding: 0 var(--pad) clamp(20px, 2.4vw, 32px); font-family: var(--sans); }
+.filter-toggle { color: var(--walnut); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.filter-toggle:hover { color: var(--ink); }
+.filter-tags[hidden] { display: none; }
+.filter-tags { margin-top: 12px; }
+.prose ul { margin: 1.2em 0; padding-left: 1.2em; list-style: disc; }
+.prose li { margin: 0.35em 0; }
 .filter-tags { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .filter-tags button {
   font-size: 1rem; font-weight: 500; padding: 4px 0; cursor: pointer;
@@ -456,8 +461,10 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 
   .room, .work, .work--flip, .pinned { grid-template-columns: 1fr; }
   .room { min-height: 0; }
-  .intro { gap: 40px; }
-  .stage { min-height: 0; height: 400px; }
+  /* Phone: the droid comes first, the words sit under him */
+  .stage { order: -1; min-height: 0; height: min(400px, 52vh); border-top: 0; }
+  .intro { gap: 14px; padding-top: 24px; padding-bottom: 28px; }
+  .intro p { margin-top: 14px; }
   .print { width: 56px; border-width: 2px; top: 24px; }
   .stage-note { top: 24px; }
 
@@ -546,3 +553,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
   50%       { opacity: 0.75; }
 }
 
+/* Big desktop screens: everything a step larger so the page fills the window */
+@media (min-width: 1700px) {
+  html { font-size: 112.5%; }
+}
