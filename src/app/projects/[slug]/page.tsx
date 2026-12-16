@@ -69,6 +69,7 @@ const LINK_LABELS: [keyof NonNullable<Project["links"]>, string][] = [
   ["live", "Live demo"],
   ["article", "Article"],
   ["youtube", "Watch on YouTube"],
+  ["filmfreeway", "Full credits on FilmFreeway"],
   ["repo", "Repository"],
   ["pdf", "Presentation"],
 ];
@@ -124,6 +125,16 @@ export default async function ProjectDetailPage({
         {project.body.map((para, idx) => (
           <p key={idx}>{para}</p>
         ))}
+        {project.credits && (
+          <dl className="spec">
+            {project.credits.map((c) => (
+              <div key={c.role}>
+                <dt>{c.role}</dt>
+                <dd>{c.names}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
 
       {project.links?.model && (

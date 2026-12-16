@@ -16,7 +16,9 @@ export type Project = {
   preview?: ProjectMedia;
   /** Extra media shown on the detail page below the body text. */
   media?: ProjectMedia[];
-  links?: { live?: string; article?: string; repo?: string; github?: string; youtube?: string; pdf?: string; model?: string };
+  links?: { live?: string; article?: string; repo?: string; github?: string; youtube?: string; filmfreeway?: string; pdf?: string; model?: string };
+  /** Who made it, shown under the body text. */
+  credits?: { role: string; names: string }[];
   body: string[];
   /** If true, embedded videos on this project's detail page keep audio unmuted. */
   keepAudio?: boolean;
@@ -225,14 +227,12 @@ const PROJECTS: Project[] = [
     keepAudio: true,
     title: "Tell Me What's Real",
     summary:
-      "A music video for Angelo (Disuko Music) using After Effects, Premiere Pro, TouchDesigner, and Blender.",
+      "The music video for a song I made with Angelo Licavoli (Disuko), built in After Effects, Premiere Pro, TouchDesigner and Blender.",
     tags: ["Blender", "TouchDesigner", "Animation", "Music Video", "Audio Visualization", "VFX"],
     preview: { type: "image", src: "/projects/tell-me-whats-real/cover.jpg", alt: "Tell Me What's Real music video still" },
     media: [{ type: "video", src: "/projects/tell-me-whats-real/demo.mp4" }],
     body: [
-      "Angelo and I made this song together. I produced the music video after.",
-      "Production used After Effects, TouchDesigner, Blender, and Premiere Pro. Using all four required careful pipeline work, but gave the final piece a layered visual quality.",
-      "The creative direction was open. That made it possible to try things a tighter brief would have cut.",
+      "Angelo and I made this song together, and I made the music video afterwards.",
     ],
   },
   {
@@ -300,11 +300,15 @@ const PROJECTS: Project[] = [
     timeframe: "Senior year, Chatham University",
     preview: { type: "image", src: "/projects/aces-wired/cover.jpg", alt: "Aces Wired film still" },
     media: [{ type: "video", src: "/projects/aces-wired/demo.mp4" }],
-    links: { youtube: "https://www.youtube.com/watch?v=Mjet_qw9yPs" },
+    links: { youtube: "https://www.youtube.com/watch?v=Mjet_qw9yPs", filmfreeway: "https://filmfreeway.com/AcesWired" },
+    credits: [
+      { role: "Directors", names: "Angelo Licavoli, Obadiah Bernstein, Oden Due" },
+      { role: "Writer", names: "Oden Due" },
+      { role: "Producer", names: "Oden Due" },
+    ],
     body: [
-      "Four gambling addicts trapped in a high-stakes game in a dystopian future. They have to work together to expose the real cheater and the system behind it. Made with two other students for an advanced VFX course senior year at Chatham.",
+      "Four gambling addicts trapped in a high-stakes game in a dystopian future. They have to work together to expose the real cheater and the system behind it. I made it with Angelo Licavoli and Oden Due for an advanced VFX course senior year at Chatham.",
       "Pipeline used Premiere Pro for editing, After Effects for compositing and grade, and Blender for 3D environment extensions and effects work.",
-      "A complete short film from script to final color.",
     ],
   },
   {
@@ -316,9 +320,14 @@ const PROJECTS: Project[] = [
     tags: ["TouchDesigner", "Installation", "VFX"],
     preview: { type: "image", src: "/projects/are-you-engaged/cover.jpg", alt: "Are You Engaged installation still" },
     media: [{ type: "image", src: "/projects/are-you-engaged/cover.jpg", alt: "Are You Engaged installation still" }],
-    links: { youtube: "https://www.youtube.com/watch?v=XI30lZMrOoA" },
+    links: { youtube: "https://www.youtube.com/watch?v=XI30lZMrOoA", filmfreeway: "https://filmfreeway.com/AREYOUENGAGED" },
+    credits: [
+      { role: "Directors", names: "Angelo Licavoli, Obadiah Bernstein" },
+      { role: "Producers", names: "Angelo Licavoli, Obadiah Bernstein" },
+      { role: "Music", names: "Angelo Licavoli" },
+    ],
     body: [
-      "Three vertically stacked CRT televisions running simultaneous channels of media content. Satire, surrealism, and straight commentary all play at the same time.",
+      "Angelo Licavoli and I made this together. Three vertically stacked CRT televisions running simultaneous channels of media content. Satire, surrealism, and straight commentary all play at the same time.",
       "The format mirrors how media consumption actually works. Everything competes for attention with equal weight.",
       "Made with Premiere Pro, TouchDesigner, and After Effects.",
     ],

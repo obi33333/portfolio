@@ -135,7 +135,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 .intro {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 64px;
   padding: clamp(28px, 3.4vw, 48px) var(--pad) clamp(36px, 4.4vw, 64px);
 }
@@ -214,7 +214,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 .entry-head { grid-column: 1 / span 5; display: flex; gap: 24px; align-items: flex-start; }
 .entry-head h2 { font-size: clamp(2rem, 3.25vw, 3rem); }
 .entry-head .label { color: var(--cognac-deep); margin-bottom: 12px; }
-.entry-body { grid-column: 6 / span 4; }
+.entry-body { grid-column: 6 / span 6; max-width: 34em; }
 .entry-body .more { margin-top: 28px; }
 .entry-spec { grid-column: 10 / span 3; }
 
@@ -450,7 +450,7 @@ a:focus-visible { outline: 2px solid var(--cognac-deep); outline-offset: 3px; }
 
 @media (max-width: 1000px) {
   .entry-head { grid-column: 1 / -1; }
-  .entry-body { grid-column: 1 / span 7; }
+  .entry-body { grid-column: 1 / -1; }
   .entry-spec { grid-column: 8 / span 5; }
   .about-photo { grid-column: 1 / span 4; }
   .about-text { grid-column: 6 / span 7; }

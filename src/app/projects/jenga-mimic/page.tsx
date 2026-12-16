@@ -219,13 +219,10 @@ export default function JengaMimicPage() {
           Everything in the brain runs as spiking activity at about 30 cycles a second, and the only way anything
           gets remembered is by a connection forming.
         </p>
-        <dl className="spec">
-          <div><dt>Neurons</dt><dd>239,924</dd></div>
-          <div><dt>Synapses</dt><dd>3,025,247</dd></div>
-          <div><dt>Neuron areas</dt><dd>832, in 11 regions</dd></div>
-          <div><dt>Brain rate</dt><dd>30 cycles a second, target</dd></div>
-          <div><dt>Platform</dt><dd>FEAGI, MuJoCo 3.6</dd></div>
-        </dl>
+        <p>
+          The brain has about 240,000 neurons and 3 million connections. It is built in FEAGI, and the arm runs in
+          the MuJoCo simulator.
+        </p>
 
         <h2>What went wrong along the way</h2>
         <p>

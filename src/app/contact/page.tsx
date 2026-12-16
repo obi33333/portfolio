@@ -13,7 +13,6 @@ export default function ContactPage() {
         <div>
           <p className="label">Contact</p>
           <h1 className="display">Feel free to reach out.</h1>
-          <p>Email is the best way to reach me, about a project, a role or anything on this site.</p>
           <ul className="contact-lines">
             <li>
               <span>Email</span>
