@@ -9,7 +9,7 @@ import ModelViewer from "@/components/ModelViewer";
 
 export function generateStaticParams() {
   return getAllProjects()
-    .filter((p) => !["capstone", "t0-b1", "home-system"].includes(p.slug))
+    .filter((p) => !["capstone", "t0-b1", "jenga-mimic", "home-system"].includes(p.slug))
     .map((p) => ({ slug: p.slug }));
 }
 
