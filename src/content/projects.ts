@@ -381,6 +381,17 @@ const PROJECTS: Project[] = [
 
   // ── Robotics / Product Production ────────────────────────────────────────────
   {
+    slug: "jenga-mimic",
+    category: "robotics",
+    title: "Jenga Mimic",
+    summary:
+      "A simulated robot arm that copies layouts of wooden bricks and rebuilds them from memory, run by a spiking neural brain of about 240,000 neurons. Built at Neuraville.",
+    tags: ["Robotics", "FEAGI", "Spiking Neural Networks", "Computer Vision", "MuJoCo", "Python", "Simulation"],
+    timeframe: "December 2026",
+    preview: { type: "image", src: "/projects/jenga-mimic/hero.jpg", alt: "Simulated robot arm placing a wooden brick" },
+    body: [],
+  },
+  {
     slug: "home-system",
     category: "robotics",
     title: "Home System",
