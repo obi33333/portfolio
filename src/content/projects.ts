@@ -94,7 +94,7 @@ const PROJECTS: Project[] = [
     summary:
       "A short Blender animation series about fish flying through open sky. Made early in my 3D journey using free Sketchfab models.",
     tags: ["Blender", "3D", "Animation", "VFX"],
-    preview: { type: "image", src: "/projects/indy-film/preview.png", alt: "Indie Film Project render still" },
+    preview: { type: "image", src: "/projects/indy-film/thumb.jpg", alt: "Two striped fish drifting over brick rooftops, with a VHS overlay" },
     media: [
       { type: "gif", src: "/projects/indy-film/birds.mp4" },
       { type: "video", src: "/projects/indy-film/skyfish.mp4" },
@@ -547,7 +547,7 @@ const PROJECTS: Project[] = [
   },
   {
     slug: "projection-mapping-rave",
-    category: "professional",
+    category: "one-day",
     keepAudio: true,
     title: "Projection Mapping — Disuko Rave",
     summary:
