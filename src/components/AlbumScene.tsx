@@ -9,19 +9,17 @@ import { ALBUM } from "@/content/album";
 type Phase = "idle" | "opening" | "revealed" | "playing";
 type Side  = "A" | "B";
 
-// Fixed label-rail x-positions (viewport %) — empirically correct for desktop.
-// Mobile uses a pill list instead, so these only apply at md+ breakpoints.
-const RAIL_A = 79;
-const RAIL_B = 77;
+// The track labels and the lines to them are laid out from where the record really is on screen (measured from
+// the 3D scene every frame). When the window is too narrow for the labels, the record itself moves left and
+// shrinks to make room, so the lines always start on the record and end at a label.
+const LABEL_WIDTH = 230;  // px kept free to the right of the rail for a title and its notes
+const RAIL_GAP    = 48;   // least distance, px, from the record's edge to the rail
+const EDGE        = 24;   // least distance, px, from the record to the left edge of the stage
+const LIST_BELOW  = 640;  // narrower than this (phones) the tracks are a list under the record instead
+const SPREAD      = { A: 1.12, B: 0.8 }; // labels fan this many radii above and below the centre
+const ROW_MIN     = 46;   // least distance, px, between two labels
 
-// Y-positions per track (viewport %)
-const A_Y: number[] = [12, 23, 34, 45, 56, 67, 78];
-const B_Y: number[] = [22, 38, 54, 70];
-
-// Visual centre and radius of the record on a desktop viewport (viewport %)
-const REC_CX     = 53;
-const REC_CY     = 50;
-const REC_RADIUS = 17;
+type Measured = { cx: number; cy: number; r: number; w: number; h: number };
 
 // Scratch physics constants — must stay in sync with the tick-loop spin rate
 const NORMAL_SPIN     = Math.PI * 0.8; // rad/s: the record's autonomous spin speed
@@ -39,29 +37,29 @@ function reverseBuffer(ctx: AudioContext, buf: AudioBuffer): AudioBuffer {
   return out;
 }
 
-// Viewport aspect ratio used to de-stretch y when computing fan angles
-const APPROX_ASPECT = 16 / 9;
-
-// Groove radii as fraction of REC_RADIUS — outer track first.
+// Groove radii as a fraction of the record's radius — outer track first.
 // Pushed close to 1.0 so lines appear to touch the record's visual edge.
 const A_RADII = [0.97, 0.90, 0.81, 0.72, 0.63, 0.52, 0.43];
 const B_RADII = [0.96, 0.83, 0.68, 0.53];
 
-/**
- * Compute where a line should leave the groove edge.
- * All coords are in viewport-%; APPROX_ASPECT de-stretches y so the angle is
- * computed in pixel space rather than %-space.
- */
-function lineStart(idx: number, side: Side, labelX: number, labelY: number): [number, number] {
+/** Where everything goes, in px inside the stage, for a record measured at `m`. */
+function layOut(m: Measured, side: Side, count: number) {
+  const rail = Math.min(m.cx + m.r + Math.max(RAIL_GAP, m.r * 0.5), m.w - LABEL_WIDTH);
+  const wide = m.w >= LIST_BELOW;
+  // Labels fan out around the record's centre, never closer together than ROW_MIN, and stay on the stage
+  const span = Math.min(Math.max(m.r * SPREAD[side], (ROW_MIN * (count - 1)) / 2), Math.max(60, (m.h - 136) / 2));
+  const mid = Math.min(Math.max(m.cy, 56 + span), Math.max(56 + span, m.h - 80 - span));
   const radii = side === "A" ? A_RADII : B_RADII;
-  const r     = (radii[idx] ?? 0.5) * REC_RADIUS;
-  const dx    = labelX - REC_CX;
-  const dy    = (labelY - REC_CY) / APPROX_ASPECT;
-  const len   = Math.sqrt(dx * dx + dy * dy) || 1;
-  return [
-    REC_CX + r * (dx / len),
-    REC_CY + r * (dy / len) * APPROX_ASPECT,
-  ];
+  const rows = Array.from({ length: count }, (_, i) => {
+    const y = count > 1 ? mid - span + (2 * span * i) / (count - 1) : mid;
+    // The line leaves the record at this track's groove, heading straight for its label
+    const dx = rail - m.cx;
+    const dy = y - m.cy;
+    const len = Math.hypot(dx, dy) || 1;
+    const g = (radii[i] ?? 0.5) * m.r;
+    return { y, sx: m.cx + (dx / len) * g, sy: m.cy + (dy / len) * g };
+  });
+  return { rail, wide, rows };
 }
 
 export default function AlbumScene() {
@@ -74,6 +72,7 @@ export default function AlbumScene() {
   const [side,         setSide]         = useState<Side>("A");
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
   const [modelLoaded,  setModelLoaded]  = useState(false);
+  const [measured,     setMeasured]     = useState<Measured | null>(null);
 
   const phaseRef       = useRef<Phase>("idle");
   const activeTrackRef = useRef<number | null>(null);
@@ -130,13 +129,15 @@ export default function AlbumScene() {
       const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
       camera.position.set(0, 0, 5);
 
+      let baseZ = 5; // camera distance while the album is closed
       const resize = () => {
         const w = container.clientWidth;
         const h = container.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         // Phones only: step the camera back so the album fits the width. Wider screens are untouched.
-        camera.position.z = w < 760 ? 5 * Math.max(1, 0.88 / camera.aspect) : 5;
+        baseZ = w < 760 ? 5 * Math.max(1, 0.88 / camera.aspect) : 5;
+        if (phaseRef.current === "idle" || phaseRef.current === "opening") camera.position.z = baseZ;
         camera.updateProjectionMatrix();
       };
 
@@ -229,6 +230,76 @@ export default function AlbumScene() {
       const recWorldBox    = new THREE.Box3().setFromObject(gltfs[0].scene);
       const recWorldCenter = recWorldBox.getCenter(new THREE.Vector3());
       const recLocalCenter = modelGroup.worldToLocal(recWorldCenter.clone());
+      const recAt     = new THREE.Vector3();
+      const recEdge   = new THREE.Vector3();
+      const probe     = new THREE.Vector3();
+      const homeX     = modelGroup.position.x;
+      let   shiftX    = 0; // how far the whole model has been slid left to make room for the labels, world units
+      let   lastMeasure = "";
+      /** The record's radius in world units, as it is right now (its size is animated, and it spins). */
+      const recordRadius = () => {
+        let R = 0;
+        recordPivot?.traverse((child) => {
+          const mesh = child as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+          // Half the mesh's size along each of its own axes, at its real scale. The mesh is not scaled evenly
+          // (its thickness is stretched), so each axis is measured with its own scale. The largest is the radius.
+          const half = mesh.geometry.boundingBox!.getSize(probe).multiplyScalar(0.5);
+          const e = mesh.matrixWorld.elements;
+          R = Math.max(
+            R,
+            half.x * Math.hypot(e[0], e[1], e[2]),
+            half.y * Math.hypot(e[4], e[5], e[6]),
+            half.z * Math.hypot(e[8], e[9], e[10]),
+          );
+        });
+        return R;
+      };
+      /**
+       * Once the record is out: pull the camera back and slide the model left just enough that the record,
+       * a gap and the labels all fit across the stage. On a wide window this changes nothing.
+       */
+      const makeRoom = (delta: number) => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        const open = phaseRef.current === "revealed" || phaseRef.current === "playing";
+        let wantZ = baseZ;
+        let wantX = 0;
+        if (open && recordPivot && w >= LIST_BELOW) {
+          recordPivot.getWorldPosition(recAt);
+          const R = recordRadius();
+          const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+          const natural = h / 2 / (half * (baseZ - recAt.z)); // px per world unit at the resting distance
+          const rMax = Math.max(70, (w - LABEL_WIDTH - RAIL_GAP - EDGE) / 2);
+          const k = Math.min(natural, rMax / R);
+          wantZ = recAt.z + h / 2 / (half * k);
+          const cxNatural = w / 2 + (recAt.x - shiftX) * k;
+          const cxMax = w - LABEL_WIDTH - RAIL_GAP - R * k;
+          wantX = Math.min(0, (cxMax - cxNatural) / k);
+        }
+        const ease = Math.min(1, delta * 5);
+        shiftX += (wantX - shiftX) * ease;
+        modelGroup.position.x = homeX + shiftX;
+        camera.position.z += (wantZ - camera.position.z) * ease;
+      };
+      /** Find the record's centre and radius on screen, and pass them on when they change. */
+      const measure = () => {
+        if (!recordPivot) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        recordPivot.getWorldPosition(recAt);
+        recEdge.copy(recAt).x += recordRadius();
+        recAt.project(camera);
+        recEdge.project(camera);
+        const cx = ((recAt.x + 1) / 2) * w;
+        const cy = ((1 - recAt.y) / 2) * h;
+        const r  = ((recEdge.x - recAt.x) / 2) * w;
+        const key = `${Math.round(cx)},${Math.round(cy)},${Math.round(r)},${w},${h}`;
+        if (key === lastMeasure) return;
+        lastMeasure = key;
+        setMeasured({ cx, cy, r, w, h });
+      };
 
       recordPivot = new THREE.Group();
       recordPivot.position.copy(recLocalCenter);
@@ -477,7 +548,9 @@ export default function AlbumScene() {
           }
         }
 
+        makeRoom(delta);
         renderer.render(scene, camera);
+        if (phaseRef.current === "revealed" || phaseRef.current === "playing") measure();
       };
       tick();
 
@@ -595,8 +668,8 @@ export default function AlbumScene() {
 
   const isOpen  = phase === "revealed" || phase === "playing";
   const tracks  = side === "A" ? ALBUM.tracks : ALBUM.bonusTracks;
-  const yCoords = side === "A" ? A_Y : B_Y;
-  const rail    = side === "A" ? RAIL_A : RAIL_B;
+  const layout  = measured ? layOut(measured, side, tracks.length) : null;
+  const wide    = layout?.wide ?? false; // room beside the record for labels; otherwise the list below it
 
   return (
     <div
@@ -608,9 +681,9 @@ export default function AlbumScene() {
 
       {/* ── Loading text — hidden once model resolves ─────────────────── */}
       {!modelLoaded && (
-        <p className="absolute inset-0 flex items-center justify-center text-sm text-black/30 tracking-wide pointer-events-none select-none" style={{ display: "flex" }}>
-          Model loading
-        </p>
+        // A still of the bagged cover, sized and placed where the 3D model appears, so nothing jumps when it loads
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="album-still" src="/album/cover-bagged.webp" alt="" aria-hidden="true" />
       )}
 
       {/* ── Canvas ────────────────────────────────────────────────────── */}
@@ -638,65 +711,67 @@ export default function AlbumScene() {
         </p>
       )}
 
-      {/* ── SVG lines — desktop only ──────────────────────────────────── */}
-      {isOpen && (
+      {/* ── SVG lines — when there is room beside the record ──────────── */}
+      {isOpen && layout && wide && (
         <svg
-          className="absolute inset-0 w-full h-full pointer-events-none hidden md:block"
+          className="absolute inset-0 w-full h-full pointer-events-none"
           xmlns="http://www.w3.org/2000/svg"
         >
+          {/* Each line is drawn twice: cream where it crosses the black record, ink where it crosses the page */}
           <defs>
-            <filter id="line-glow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
+            <clipPath id="on-record">
+              <circle cx={measured!.cx} cy={measured!.cy} r={measured!.r} />
+            </clipPath>
+            <clipPath id="off-record" clipRule="evenodd">
+              <path
+                clipRule="evenodd"
+                d={`M0 0H${measured!.w}V${measured!.h}H0Z M${measured!.cx - measured!.r} ${measured!.cy}a${measured!.r} ${measured!.r} 0 1 0 ${measured!.r * 2} 0a${measured!.r} ${measured!.r} 0 1 0 ${-measured!.r * 2} 0Z`}
+              />
+            </clipPath>
           </defs>
           {tracks.map((_, i) => {
-            const ly       = yCoords[i];
-            const [sx, sy] = lineStart(i, side, rail, ly);
+            const { y: ly, sx, sy } = layout.rows[i];
             const isActive  = activeTrack === i;
             const isHovered = hoveredTrack === i && !isActive;
+            const lit = isActive || isHovered;
+            const line = {
+              x1: sx, y1: sy, x2: layout.rail - 12, y2: ly,
+              strokeWidth: isActive ? 2.5 : isHovered ? 2 : 1.25,
+              strokeLinecap: "round" as const,
+              pathLength: 1,
+              style: {
+                strokeDasharray:  1,
+                strokeDashoffset: 0,
+                transition:       "stroke 0.15s, stroke-width 0.15s",
+                animation: `draw-line 0.55s cubic-bezier(.4,0,.2,1) ${i * 0.07}s both`,
+              },
+            };
             return (
-              <line
-                key={`${side}-${i}`}
-                x1={`${sx}%`}         y1={`${sy}%`}
-                x2={`${rail - 1.2}%`} y2={`${ly}%`}
-                stroke={
-                  isActive  ? "rgba(255,255,255,0.95)" :
-                  isHovered ? "rgba(255,255,255,0.85)" :
-                              "rgba(255,255,255,0.45)"
-                }
-                strokeWidth={isActive ? 3 : isHovered ? 2 : 1.5}
-                strokeLinecap="round"
-                filter={isActive || isHovered ? "url(#line-glow)" : undefined}
-                pathLength="1"
-                style={{
-                  strokeDasharray:  1,
-                  strokeDashoffset: 0,
-                  transition:       "stroke 0.15s, stroke-width 0.15s",
-                  animation: `draw-line 0.55s cubic-bezier(.4,0,.2,1) ${i * 0.07}s both`,
-                }}
-              />
+              <g key={`${side}-${i}`}>
+                <line {...line} clipPath="url(#on-record)" stroke={lit ? "#E9A23B" : "rgba(244,237,224,0.75)"} />
+                <line {...line} clipPath="url(#off-record)" stroke={lit ? "#C4622D" : "rgba(30,26,23,0.45)"} />
+                {/* A dot on the groove the track sits in, and one where the line meets its label */}
+                <circle cx={sx} cy={sy} r={lit ? 4 : 2.5} fill={lit ? "#E9A23B" : "rgba(244,237,224,0.9)"} style={{ transition: "r 0.15s, fill 0.15s", animation: `fade-up 0.3s ease-out ${i * 0.07}s both` }} />
+                <circle cx={layout.rail - 12} cy={ly} r={lit ? 3.5 : 2} fill={lit ? "#C4622D" : "rgba(30,26,23,0.45)"} style={{ transition: "r 0.15s, fill 0.15s", animation: `fade-up 0.3s ease-out ${i * 0.07 + 0.45}s both` }} />
+              </g>
             );
           })}
         </svg>
       )}
 
-      {/* ── Song labels — desktop only ────────────────────────────────── */}
-      {isOpen && (
-        <div className="hidden md:block">
+      {/* ── Song labels — when there is room beside the record ────────── */}
+      {isOpen && layout && wide && (
+        <div>
           {tracks.map((t, i) => {
-            const ly       = yCoords[i];
+            const ly       = layout.rows[i].y;
             const isActive = activeTrack === i;
             return (
               <div
                 key={`${side}-${t.title}`}
                 style={{
                   position:    "absolute",
-                  left:        `${rail}%`,
-                  top:         `${ly}%`,
+                  left:        `${layout.rail}px`,
+                  top:         `${ly}px`,
                   transform:   "translateY(-50%)",
                   paddingLeft: "10px",
                   animation:   `fade-up 0.4s ease-out ${i * 0.07 + 0.35}s both`,
@@ -763,8 +838,8 @@ export default function AlbumScene() {
       )}
 
       {/* ── Mobile track list — small screens only ────────────────────── */}
-      {isOpen && (
-        <div className="md:hidden absolute bottom-4 left-0 right-0 flex flex-col items-center gap-3">
+      {isOpen && measured && !wide && (
+        <div className="absolute bottom-4 left-0 right-0 flex flex-col items-center gap-3">
           {/* Horizontal scrolling pill strip */}
           <div
             className="w-full flex gap-2 overflow-x-auto px-4 pb-1"
@@ -812,10 +887,10 @@ export default function AlbumScene() {
       )}
 
       {/* ── Flip button — desktop only ────────────────────────────────── */}
-      {isOpen && (
+      {isOpen && wide && (
         <button
           onClick={handleFlip}
-          className="hidden md:block absolute left-1/2 text-xs tracking-widest uppercase transition-all duration-200 text-black/30 hover:text-black/75 hover:tracking-[0.32em]"
+          className="absolute left-1/2 text-xs tracking-widest uppercase transition-all duration-200 text-black/30 hover:text-black/75 hover:tracking-[0.32em]"
           style={{
             bottom:    "48px",
             transform: "translateX(-50%)",

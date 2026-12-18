@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import DroidScene from "@/components/DroidScene";
+import HeadshotExpand from "@/components/HeadshotExpand";
 
 function Arrow() {
   return <span className="arrow" aria-hidden="true">→</span>;
@@ -32,7 +33,7 @@ export default function Home() {
           <p className="stage-note label">
             T0-B1
           </p>
-          <DroidScene hint="Drag to turn" />
+          <DroidScene hint="Drag to turn" touchHint="Tap, drag or pet him" />
         </div>
       </section>
 
@@ -117,11 +118,10 @@ export default function Home() {
 
       <section className="about" id="contact" aria-label="Contact">
         <figure className="about-photo">
-          <Image
+          <HeadshotExpand
             src="/headshots/R5__2100_graded.jpg"
             alt="Obadiah Bernstein outdoors in a plaid shirt"
-            width={800}
-            height={1200}
+            credit="Shot by Liam Lyons"
           />
         </figure>
         <div className="about-text">

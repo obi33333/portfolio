@@ -1,7 +1,13 @@
 import ProjectsSearch from "@/components/ProjectsSearch";
 import { getAllProjects } from "@/content/projects";
 import type { Project } from "@/content/projects";
+import type { Metadata } from "next";
 import { ALBUM } from "@/content/album";
+
+export const metadata: Metadata = {
+  title: "Projects | Obadiah Bernstein",
+  description: "Robotics, film and VFX, professional work and side projects by Obadiah Bernstein.",
+};
 
 const CATEGORIES: { slug: Project["category"]; title: string; summary: string }[] = [
   {
@@ -32,8 +38,8 @@ const PINNED = {
   text: "EDM mixed with acoustic instruments and vocals. About nine months of work, made with friends.",
   href: "/album",
   linkLabel: "Open the album",
-  cover: "/Albumcovernotcrooked1.png",
-  coverAlt: `Cover of the album ${ALBUM.title}`,
+  cover: "/album/cover-bagged.webp",
+  coverAlt: `The album ${ALBUM.title} in its plastic sleeve`,
 };
 
 export default function ProjectsPage() {

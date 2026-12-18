@@ -15,9 +15,20 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://obadiah.dev"),
   title: "Obadiah Bernstein | Portfolio",
   description:
     "Portfolio of Obadiah Bernstein: robotics, creative technology and immersive media.",
+  // The picture and text that show when a link to the site is shared
+  openGraph: {
+    title: "Obadiah Bernstein | Portfolio",
+    description: "Robots and interactive projects by Obadiah Bernstein.",
+    url: "https://obadiah.dev",
+    siteName: "Obadiah Bernstein",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The T0-B1 droid" }],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

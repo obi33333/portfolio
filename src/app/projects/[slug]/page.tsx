@@ -112,10 +112,18 @@ export default async function ProjectDetailPage({
         {links.length > 0 && (
           <div className="links">
             {links.map(([key, label]) => (
-              <a key={key} className="more" href={project.links![key]} target="_blank" rel="noreferrer">
-                {label}
-                <span className="arrow" aria-hidden="true">↗</span>
-              </a>
+              project.links![key]!.startsWith("/") && key === "article" ? (
+                // A write-up on this site opens in the same tab
+                <Link key={key} className="more" href={project.links![key]!}>
+                  Read the article
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <a key={key} className="more" href={project.links![key]} target="_blank" rel="noreferrer">
+                  {label}
+                  <span className="arrow" aria-hidden="true">↗</span>
+                </a>
+              )
             ))}
           </div>
         )}
