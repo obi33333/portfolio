@@ -48,7 +48,6 @@ export default function ProjectsSearch({ projects, categories, pinned }: Props) 
     const img = coverRef.current;
     if (!img || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     closeAlbum(); // arriving this way always starts from the closed cover, even if it was opened earlier
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (flying.current.length) return e.preventDefault();
     e.preventDefault();
     router.prefetch(pinned.href);
@@ -71,10 +70,16 @@ export default function ProjectsSearch({ projects, categories, pinned }: Props) 
     img.style.visibility = "hidden";
 
     const move = `translate(${cx - (from.left + from.width / 2)}px, ${cy - (from.top + from.height / 2)}px) scale(${size / from.width})`;
-    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out", fill: "forwards" });
-    clone
-      .animate([{ transform: "none" }, { transform: move }], { duration: 650, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "forwards" })
-      .finished.then(() => router.push(pinned.href));
+    // If the browser cannot run the animation for any reason, the link still opens the album
+    const go = () => router.push(pinned.href);
+    try {
+      veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out", fill: "forwards" });
+      clone
+        .animate([{ transform: "none" }, { transform: move }], { duration: 650, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "forwards" })
+        .finished.then(go, go);
+    } catch {
+      go();
+    }
   };
 
   const allTags = useMemo(() => {

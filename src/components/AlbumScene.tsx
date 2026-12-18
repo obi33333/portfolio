@@ -84,6 +84,10 @@ export default function AlbumScene() {
   const [measured,     setMeasured]     = useState<Measured | null>(null);
   // True when the record was already taken out earlier in this visit: no closed cover, no "opening" this time
   const [returning] = useState(albumOpened);
+  // True when 3D could not start here (no WebGL, a blocked graphics driver, a model that failed to download).
+  // The page then shows the cover as a picture with the track list under it, so the music still plays.
+  const [flat, setFlat] = useState(false);
+  const loadScratchRef = useRef<(src: string) => void>(() => {});
 
   const phaseRef       = useRef<Phase>("idle");
   const activeTrackRef = useRef<number | null>(null);
@@ -153,10 +157,15 @@ export default function AlbumScene() {
 
     (async () => {
       if (disposed) return;
+      try {
 
       // ── Renderer ──────────────────────────────────────────────────────────
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // Sharpness is traded for smoothness on machines that struggle: see the frame timer in tick()
+      let ratio = Math.min(window.devicePixelRatio, 2);
+      let lastFrame = 0;
+      let slowFrames = 0;
+      renderer.setPixelRatio(ratio);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
 
       // ── Scene & camera ────────────────────────────────────────────────────
@@ -207,8 +216,8 @@ export default function AlbumScene() {
       const gltfs: GLTF[] = await Promise.all(
         MODEL_PATHS.map(
           (path) =>
-            new Promise<GLTF>((resolve) =>
-              loader.load(path, resolve as (g: unknown) => void)
+            new Promise<GLTF>((resolve, reject) =>
+              loader.load(path, resolve as (g: unknown) => void, undefined, reject)
             )
         )
       );
@@ -423,6 +432,7 @@ export default function AlbumScene() {
           // Confirmed hit on the record — take over playback
           scratchPosRef.current            = audioRef.current?.currentTime ?? 0;
           audioRef.current?.pause();
+          audioCtxRef.current?.resume().catch(() => {}); // it may have been made before any click, which starts it paused
           scratchRef.current.active        = true;
           scratchRef.current.lastX         = e.clientX;
           scratchRef.current.lastTimestamp = performance.now();
@@ -434,6 +444,11 @@ export default function AlbumScene() {
       };
 
       const onPointerMove = (e: PointerEvent) => {
+        // A mouse over the album while a song plays: get the scratch copy of that song ready
+        if (phaseRef.current === "playing" && e.pointerType === "mouse") {
+          const src = audioRef.current?.getAttribute("src");
+          if (src) loadScratchRef.current(src);
+        }
         if (!scratchRef.current.active || !recordPivot) return;
 
         const now = performance.now();
@@ -561,6 +576,17 @@ export default function AlbumScene() {
         if (disposed) return;
         frame = requestAnimationFrame(tick);
         const delta = clock.getDelta();
+        // A run of frames slower than 30 a second: draw fewer pixels (down to one per CSS pixel) and carry on
+        const frameAt = performance.now();
+        const frameMs = lastFrame && !document.hidden ? frameAt - lastFrame : 0;
+        lastFrame = frameAt;
+        slowFrames = frameMs > 34 && frameMs < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames > 40 && ratio > 1) {
+          ratio = Math.max(1, ratio - 0.5);
+          renderer.setPixelRatio(ratio);
+          resize();
+          slowFrames = 0;
+        }
 
         mixers.forEach((m) => m.update(delta));
 
@@ -616,6 +642,9 @@ export default function AlbumScene() {
         audioCtxRef.current?.close().catch(() => {});
         renderer.dispose();
       };
+      } catch {
+        if (!disposed) setFlat(true);
+      }
     })();
 
     return () => {
@@ -629,6 +658,9 @@ export default function AlbumScene() {
   const loadScratchBuffer = useCallback(async (src: string) => {
     if (loadedForRef.current === src) return;
     loadedForRef.current = src;
+    // A decoded song and its reversed copy take a few hundred MB: skip it on machines with little memory
+    const memory = (navigator as { deviceMemory?: number }).deviceMemory;
+    if (memory !== undefined && memory < 4) return;
     fwdBufRef.current = null;
     revBufRef.current = null;
     try {
@@ -650,6 +682,10 @@ export default function AlbumScene() {
       revBufRef.current = reverseBuffer(ctx, buf);
     } catch { /* non-fatal: scratch falls back to HTMLAudio rate-change only */ }
   }, []);
+
+  useEffect(() => {
+    loadScratchRef.current = loadScratchBuffer;
+  }, [loadScratchBuffer]);
 
   // ── Song click ─────────────────────────────────────────────────────────────
   const handleSongClick = useCallback(
@@ -678,14 +714,15 @@ export default function AlbumScene() {
           audio.load();
           audio.play().catch(() => {});
           setNow({ side: sideRef.current, index: idx });
-          loadScratchBuffer(track.src); // background-decode for Web Audio scratch
+          // The scratch copy of the song (decoded twice over in memory) is only fetched once a mouse is over the
+          // record: see onPointerMove. Phones, which cannot scratch, never pay for it.
         } else {
           audio.removeAttribute("src");
           setNow(null);
         }
       }
     },
-    [commitPhase, loadScratchBuffer]
+    [commitPhase]
   );
 
   // ── Flip ───────────────────────────────────────────────────────────────────
@@ -740,7 +777,7 @@ export default function AlbumScene() {
     >
 
       {/* ── Loading text — hidden once model resolves ─────────────────── */}
-      {!modelLoaded && !returning && (
+      {((!modelLoaded && !returning) || flat) && (
         // A still of the bagged cover, sized and placed where the 3D model appears, so nothing jumps when it loads
         // eslint-disable-next-line @next/next/no-img-element
         <img className="album-still" src="/album/cover-bagged.webp" alt="" aria-hidden="true" />
@@ -754,7 +791,7 @@ export default function AlbumScene() {
       />
 
       {/* ── Hints ────────────────────────────────────────────────────── */}
-      {phase === "idle" && (
+      {phase === "idle" && !flat && (
         <p
           className="absolute bottom-10 left-1/2 -translate-x-1/2 text-sm tracking-widest uppercase select-none pointer-events-none"
           style={{ color: "rgba(0,0,0,0.40)", animation: "hint-pulse 2.4s ease-in-out infinite" }}
@@ -898,7 +935,7 @@ export default function AlbumScene() {
       )}
 
       {/* ── Mobile track list — small screens only ────────────────────── */}
-      {isOpen && measured && !wide && (
+      {(flat || (isOpen && measured && !wide)) && (
         <div className="absolute bottom-4 left-0 right-0 flex flex-col items-center gap-3">
           {/* Horizontal scrolling pill strip */}
           <div
