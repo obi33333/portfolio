@@ -44,11 +44,14 @@ type Props = {
  * planted: the head follows the cursor (yaw, pitch, tilt), the knees bend, the tail balances, the
  * hands fidget, the eyes blink. Stroke his head and he settles into it. Click him and he waves; drag sideways to turn him, down to make him crouch.
  * Press the power button on top of his tail and he goes to sleep for a few seconds.
- * With reduced motion requested, he stands still.
+ * With reduced motion requested, he stands still until he is clicked or touched.
  */
 export default function DroidScene({ hint, touchHint, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  // True when 3D could not start here (no WebGL, a blocked graphics driver, the model failed to download):
+  // a still picture of him takes the place of the live model, so the page is never left with a hole in it
+  const [failed, setFailed] = useState(false);
   const [hintVisible, setHintVisible] = useState(true);
   // True on touch screens. Read this way so the server and the first paint agree (both say no).
   const touch = useSyncExternalStore(noSubscribe, () => window.matchMedia("(pointer: coarse)").matches, () => false);
@@ -62,10 +65,20 @@ export default function DroidScene({ hint, touchHint, className }: Props) {
     const host = hostRef.current;
     if (!host) return;
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // With reduced motion asked for (a system setting, often on without the visitor knowing), he does not move on
+    // his own. He stays still only until the visitor presses on him: after that everything he does was asked for.
+    let still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      queueMicrotask(() => setFailed(true));
+      return;
+    }
+    // Sharpness is traded for smoothness on machines that struggle: see the frame timer in tick()
+    let ratio = Math.min(window.devicePixelRatio, 2);
+    renderer.setPixelRatio(ratio);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab";
@@ -253,6 +266,8 @@ export default function DroidScene({ hint, touchHint, className }: Props) {
       loaded = true;
       fit();
       setReady(true);
+    }, undefined, () => {
+      if (!disposed) setFailed(true);
     });
 
     function fit() {
@@ -337,6 +352,7 @@ export default function DroidScene({ hint, touchHint, className }: Props) {
       }
     };
     const onDown = (e: PointerEvent) => {
+      still = false;
       drag.on = true;
       cursor.x = e.clientX;
       cursor.y = e.clientY;
@@ -434,9 +450,25 @@ export default function DroidScene({ hint, touchHint, className }: Props) {
     watch.observe(host);
 
     let raf = 0;
+    let lastFrame = 0;
+    let slowFrames = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      if (!loaded || !visible || document.hidden) return;
+      if (!loaded || !visible || document.hidden) {
+        lastFrame = 0;
+        return;
+      }
+      // A run of frames slower than 30 a second: draw fewer pixels (down to one per CSS pixel) and carry on
+      const frameAt = performance.now();
+      const frameMs = lastFrame ? frameAt - lastFrame : 0;
+      lastFrame = frameAt;
+      slowFrames = frameMs > 34 && frameMs < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (slowFrames > 40 && ratio > 1) {
+        ratio = Math.max(1, ratio - 0.5);
+        renderer.setPixelRatio(ratio);
+        fit();
+        slowFrames = 0;
+      }
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
@@ -751,7 +783,15 @@ export default function DroidScene({ hint, touchHint, className }: Props) {
         aria-label="T0-B1, a small bipedal droid in green, white and black. Its head turns to follow the cursor."
         style={{ position: "absolute", inset: 0, opacity: ready ? 1 : 0, transition: "opacity 0.6s ease" }}
       />
-      {hint && (
+      {failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/projects/t0-b1/still.webp"
+          alt="T0-B1, a small bipedal droid in green, white and black"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }}
+        />
+      )}
+      {hint && !failed && (
         <p
           className="stage-hint label"
           aria-hidden="true"
