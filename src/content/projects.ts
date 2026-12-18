@@ -3,6 +3,8 @@ export type ProjectMedia = {
   src: string;
   alt?: string;
   caption?: string;
+  /** Still shown before a video plays. */
+  poster?: string;
 };
 
 export type Project = {
@@ -38,8 +40,6 @@ const PROJECTS: Project[] = [
     media: [{ type: "video", src: "/projects/harmonic-hues/demo.mp4" }],
     body: [
       "Built in TouchDesigner as an audio-reactive paint visualizer. Load any song and the colors, textures, and motion respond to it automatically.",
-      "No presets or manual adjustments needed between tracks. The system adapts on its own.",
-      "The goal was for it to feel like physical paint, not a generic digital visualizer.",
     ],
   },
   {
@@ -49,12 +49,11 @@ const PROJECTS: Project[] = [
     summary:
       "A plant growth simulation running on three CRT televisions. Passersby press a physical button to grow a shared digital plant.",
     tags: ["Unity", "Game Dev", "Physical Computing", "Installation", "Animation"],
-    preview: { type: "image", src: "/projects/crt-game/cover.jpg", alt: "CRT Game on television screens" },
+    preview: { type: "image", src: "/projects/crt-game/thumb.jpg", alt: "A low-poly plant pot glowing orange on a CRT screen" },
     media: [{ type: "gif", src: "/projects/crt-game/demo.mp4" }],
     body: [
       "Three CRT televisions installed in the Art and Design building ran this piece continuously for a semester.",
       "Anyone walking by could press a physical button. Each press had a chance to grow a shared plant that accumulated over time.",
-      "No instructions, no explanation needed. The button was just there.",
     ],
   },
   {
@@ -64,7 +63,7 @@ const PROJECTS: Project[] = [
     summary:
       "A custom Shimeji desktop companion based on Oba, a personal doodle character. Adapted from a 2000s Japanese desktop pet application.",
     tags: ["Animation", "Creative Coding"],
-    preview: { type: "image", src: "/projects/desktop-pet/DesktopPetCoverImage.png", alt: "Desktop Pet character screenshot" },
+    preview: { type: "image", src: "/projects/desktop-pet/thumb2.jpg", alt: "The desktop pet walking across a laptop screen" },
     media: [{ type: "video", src: "/projects/desktop-pet/demo.mp4" }],
     body: [
       "Oba is a character I have been drawing since high school. This project was about getting him to live on my computer.",
@@ -102,7 +101,6 @@ const PROJECTS: Project[] = [
     body: [
       "Started as a single image in my head: fish drifting through sky instead of water. I wanted to build that world.",
       "I was still learning Blender at the time and used free Sketchfab models. It became a series of short clips across different environments.",
-      "Technically rough, but I finished it. I committed to a strange idea before I knew how to pull it off.",
     ],
   },
   {
@@ -131,12 +129,11 @@ const PROJECTS: Project[] = [
     summary:
       "A pinball game where force sensing resistors let players use physical pressure on the flippers. Built in Unity with Arduino hardware.",
     tags: ["Unity", "Electronics", "Physical Computing", "Game Dev", "Installation", "Prototyping"],
-    preview: { type: "image", src: "/projects/pinball-game/cover.jpg", alt: "Pinball game setup photo" },
+    preview: { type: "image", src: "/projects/pinball-game/thumb.jpg", alt: "The pinball game on an upright screen under a red light" },
     media: [{ type: "video", src: "/projects/pinball-game/demo.mp4" }],
     body: [
       "Force sensing resistors on each flipper send pressure readings to Unity over serial. How hard you press changes how the flipper behaves.",
-      "The hardware is minimal, just a few sensors and some wire. The focus was on the interaction, not the physical build.",
-      "Players who figure out the pressure sensitivity play very differently from those who do not.",
+      "The hardware is minimal, just a few sensors and some wire.",
     ],
   },
   {
@@ -147,16 +144,15 @@ const PROJECTS: Project[] = [
     summary:
       "A series of Blender renders paired with original poetry and music composed in FL Studio.",
     tags: ["Blender", "3D", "Animation", "VFX"],
-    preview: { type: "image", src: "/projects/poems/cover.jpg", alt: "Poems visual still" },
+    preview: { type: "image", src: "/projects/poems/thumb.jpg", alt: "A figure standing among asteroids, from the first poem" },
     media: [
-      { type: "video", src: "/projects/poems/demo.mp4", caption: "Poem 1" },
+      { type: "video", src: "/projects/poems/demo.mp4", caption: "Poem 1", poster: "/projects/poems/thumb.jpg" },
       { type: "video", src: "/projects/poems/poem2.mp4", caption: "Poem 2" },
       { type: "video", src: "/projects/fish-poem/demo.mp4", caption: "Fish Poem" },
     ],
     body: [
       "Each piece starts as a written poem. The Blender render and the FL Studio music are built around the text.",
-      "Starting from language keeps the visual choices grounded. They have to mean something specific.",
-      "Final compositing in Premiere Pro. The goal was for all three parts to feel like one thing.",
+      "Final compositing in Premiere Pro.",
     ],
   },
   {
@@ -202,7 +198,7 @@ const PROJECTS: Project[] = [
     ],
     body: [
       "Personal Blender work made over four years in free time. Not assignments, just things I wanted to make.",
-      "Early freshman-year renders sit alongside more recent work. The progression is intentional and visible.",
+      "Early freshman-year renders sit alongside more recent work.",
       "The most recent piece is a Snoopy scene built for a LookingGlass display, a light-field device that shows the scene as a holographic diorama.",
     ],
   },
@@ -217,7 +213,6 @@ const PROJECTS: Project[] = [
     media: [{ type: "gif", src: "/projects/rotoscope/demo.mp4" }],
     body: [
       "Made in Blender's Grease Pencil system, tracing and re-interpreting live footage frame by frame inside a 3D environment.",
-      "Frame-by-frame work forces commitment to every drawing in a way that interpolation does not.",
       "This introduced a way of working I have come back to since. 2D animation inside 3D space is a combination I find genuinely useful.",
     ],
   },
@@ -229,8 +224,8 @@ const PROJECTS: Project[] = [
     summary:
       "The music video for a song I made with Angelo Licavoli (Disuko), built in After Effects, Premiere Pro, TouchDesigner and Blender.",
     tags: ["Blender", "TouchDesigner", "Animation", "Music Video", "Audio Visualization", "VFX"],
-    preview: { type: "image", src: "/projects/tell-me-whats-real/cover.jpg", alt: "Tell Me What's Real music video still" },
-    media: [{ type: "video", src: "/projects/tell-me-whats-real/demo.mp4" }],
+    preview: { type: "image", src: "/projects/tell-me-whats-real/thumb.jpg", alt: "A white bone shape on black, from the music video" },
+    media: [{ type: "video", src: "/projects/tell-me-whats-real/demo.mp4", poster: "/projects/tell-me-whats-real/thumb.jpg" }],
     body: [
       "Angelo and I made this song together, and I made the music video afterwards.",
     ],
@@ -248,7 +243,7 @@ const PROJECTS: Project[] = [
     body: [
       "Personal work made in free time. No course, no client, just practice with reactive audiovisual systems.",
       "Each one explores a different setup: different feedback structures, different audio analysis, different visual approaches.",
-      "For a while these ran on three CRT TVs in an apartment. The TVs are gone. The practice continues.",
+      "For a while these ran on three CRT TVs in an apartment.",
     ],
   },
   {
@@ -265,7 +260,6 @@ const PROJECTS: Project[] = [
     body: [
       "The video was performed before it was finished. Scenes built in TouchDesigner and Unity were switched live during the song and captured as the final piece.",
       "There was no editing after the fact. Every cut is a real-time decision made while the music was playing.",
-      "The imperfection in the transitions is real. That energy would be hard to recreate in post.",
     ],
   },
   {
@@ -284,7 +278,6 @@ const PROJECTS: Project[] = [
     body: [
       "A VST plugin in FL Studio that converts stereo audio channels into XY coordinates fed directly to an oscilloscope. The audio draws itself on screen in real time.",
       "I also pushed SVG files through the same pipeline, converting vector graphics into audio data to display them on the scope.",
-      "Started as a curiosity. Ended up feeling like a different medium.",
     ],
   },
 
@@ -299,7 +292,7 @@ const PROJECTS: Project[] = [
     tags: ["Blender", "3D", "Animation", "VFX"],
     timeframe: "Senior year, Chatham University",
     preview: { type: "image", src: "/projects/aces-wired/cover.jpg", alt: "Aces Wired film still" },
-    media: [{ type: "video", src: "/projects/aces-wired/demo.mp4" }],
+    media: [{ type: "video", src: "/projects/aces-wired/demo.mp4", poster: "/projects/aces-wired/poster.jpg" }],
     links: { youtube: "https://www.youtube.com/watch?v=Mjet_qw9yPs", filmfreeway: "https://filmfreeway.com/AcesWired" },
     credits: [
       { role: "Directors", names: "Angelo Licavoli, Obadiah Bernstein, Oden Due" },
@@ -328,7 +321,6 @@ const PROJECTS: Project[] = [
     ],
     body: [
       "Angelo Licavoli and I made this together. Three vertically stacked CRT televisions running simultaneous channels of media content. Satire, surrealism, and straight commentary all play at the same time.",
-      "The format mirrors how media consumption actually works. Everything competes for attention with equal weight.",
       "Made with Premiere Pro, TouchDesigner, and After Effects.",
     ],
   },
@@ -341,11 +333,10 @@ const PROJECTS: Project[] = [
       "Frame-by-frame hand animation made for a handmade animation course. No digital assist.",
     tags: ["Animation"],
     preview: { type: "image", src: "/projects/handmade-animations/cover.jpg", alt: "Handmade animation still" },
-    media: [{ type: "video", src: "/projects/handmade-animations/demo.mp4" }],
+    media: [{ type: "video", src: "/projects/handmade-animations/demo.mp4", poster: "/projects/handmade-animations/poster.jpg" }],
     body: [
       "The first animation I made entirely by hand, frame by frame, with no digital tools.",
-      "Every mark is committed. You cannot undo a frame once it is drawn.",
-      "Working this way changed how I approach digital animation. Understanding the foundation matters.",
+      "Working this way changed how I approach digital animation.",
     ],
   },
   {
@@ -360,7 +351,6 @@ const PROJECTS: Project[] = [
     body: [
       "A Mixamo-rigged character composited into live footage entirely in Blender. Made third year to prove I could take a shot from plate to finished composite on my own.",
       "Used Ian Hubert's production approach, which prioritizes speed and kinetic energy over technical perfection.",
-      "Getting the CG to feel present in real space is the whole challenge of this kind of shot.",
     ],
   },
   {
@@ -370,16 +360,25 @@ const PROJECTS: Project[] = [
     summary:
       "A sci-fi VFX sequence built in Blender. High-production-value environments with a handheld, grounded feel.",
     tags: ["Blender", "3D", "Animation", "VFX"],
-    preview: { type: "gif", src: "/projects/vfx-spaceship/demo.mp4" },
+    preview: { type: "image", src: "/projects/vfx-spaceship/thumb.jpg", alt: "Streaks of light through a spaceship cockpit window" },
     media: [{ type: "gif", src: "/projects/vfx-spaceship/demo.mp4" }],
     body: [
       "Built in Blender using techniques from Ian Hubert's tutorial series. The focus is on making fantastical environments feel grounded through handheld camera work and smart compositing.",
-      "Sci-fi visual effects have been a reference point for a long time. This was an attempt to build that feeling from scratch.",
-      "The techniques here are a foundation to keep building on.",
+      "This was an attempt to build that feeling from scratch.",
     ],
   },
 
   // ── Robotics / Product Production ────────────────────────────────────────────
+  {
+    slug: "t0-b1",
+    category: "robotics",
+    title: "T0-B1",
+    summary: "Otherwise known as Toby. A small walking droid I am designing and building myself. He has 34 servos and 163 printed parts, and the parts are printing now.",
+    tags: ["Robotics", "3D Printing"],
+    timeframe: "In progress",
+    preview: { type: "image", src: "/projects/t0-b1/side.jpg", alt: "Side view of the T0-B1 droid" },
+    body: [],
+  },
   {
     slug: "jenga-mimic",
     category: "robotics",
@@ -399,7 +398,7 @@ const PROJECTS: Project[] = [
       "A voice assistant called Oba that runs on my own computers, animated light shows, dashboards on three screens, and lights that dim when I raise a hand.",
     tags: ["Home Automation", "Home Assistant", "Voice Assistant", "Local LLM", "Python", "FEAGI", "Computer Vision"],
     timeframe: "July to November 2026",
-    preview: { type: "image", src: "/projects/home-system/echo-dashboard.png", alt: "A dashboard screen with a clock and weather, and a cartoon character rising from the bottom edge" },
+    preview: { type: "image", src: "/projects/home-system/thumb.jpg", alt: "A cartoon character rising from the bottom edge of a dashboard screen" },
     body: [],
   },
   {
@@ -427,7 +426,7 @@ const PROJECTS: Project[] = [
   {
     slug: "clocky-internship",
     category: "robotics",
-    title: "Clocky — Alarm Clock R&D",
+    title: "Clocky, Alarm Clock R&D",
     summary:
       "Mechanical engineering internship with Clocky, developing a next-generation consumer alarm clock through hardware prototyping.",
     tags: ["Electronics", "Prototyping", "Robotics"],
@@ -436,7 +435,6 @@ const PROJECTS: Project[] = [
     body: [
       "Clocky makes the alarm clock that runs away when you hit snooze. The internship was on their next product, built from scratch.",
       "The work covered ideation, prototyping, testing, and documentation across the early development stages.",
-      "Small hardware companies need generalists. I covered mechanical design, basic electronics, and cross-functional problem solving.",
     ],
   },
   {
@@ -447,8 +445,8 @@ const PROJECTS: Project[] = [
     summary:
       "A machine learning robot built around homeostasis. Uses a solar panel and photocell to seek light and self-sustain.",
     tags: ["Electronics", "Robotics", "Machine Learning"],
-    preview: { type: "video", src: "/projects/jimmy/demo.mp4" },
-    media: [{ type: "video", src: "/projects/jimmy/demo.mp4" }],
+    preview: { type: "image", src: "/projects/jimmy/thumb.jpg", alt: "A small wheeled robot towing a toy past a cat" },
+    media: [{ type: "video", src: "/projects/jimmy/demo.mp4", poster: "/projects/jimmy/thumb.jpg" }],
     body: [
       "Jimmy is built around one concept: homeostasis. He has a solar panel and a photocell and spends his time seeking light sources to stay charged.",
       "The machine learning component governs his navigation. He adapts based on what he finds and improves at locating light over time.",
@@ -471,7 +469,6 @@ const PROJECTS: Project[] = [
     body: [
       "Built with two classmates for our friend Isiah. The device has four functions: RFID scanning, a virtual pet, infrared signal cloning, and a microphone-based frequency reader.",
       "Built on a Raspberry Pi 3. Required writing drivers for each hardware module and designing a unified interface for four different tools.",
-      "Building for a specific person is different from building for an abstract user. Every decision is more concrete.",
     ],
   },
   {
@@ -482,13 +479,13 @@ const PROJECTS: Project[] = [
     summary:
       "A robot that reads houseplant soil moisture and speaks it out loud through an AI voice model trained on a professor's voice.",
     tags: ["Electronics", "Physical Computing", "Machine Learning", "Installation", "Prototyping", "Robotics"],
-    preview: { type: "image", src: "/projects/plunter/cover.png", alt: "Plunter robot photo" },
+    preview: { type: "image", src: "/projects/plunter/thumb.jpg", alt: "The purple Plunter robot holding a houseplant" },
     media: [
-      { type: "video", src: "/projects/plunter/demo.mp4" },
       { type: "video", src: "/projects/plunter/clip2.mp4" },
+      { type: "video", src: "/projects/plunter/demo.mp4", poster: "/projects/plunter/thumb.jpg" },
     ],
     body: [
-      "Most people do not know what their houseplant needs. Most sensors give you a number that does not mean much. Plunter turns the data into speech.",
+      "Most sensors give you a number that does not mean much. Plunter turns the data into speech.",
       "Built with a Raspberry Pi and Arduino Uno. The system reads soil moisture and speaks it through an AI voice model trained on a professor's voice.",
       "It works. It is also strange to have a plant talk to you in your professor's voice.",
     ],
@@ -505,21 +502,35 @@ const PROJECTS: Project[] = [
     body: [
       "I wanted to know if I could design, wire, and program a working robot in four hours using only what was on hand.",
       "Two ultrasonic sensors feed distance data to an Arduino Uno for motor control and navigation. The chassis is cardboard. The solar panel works.",
-      "Constraints are useful. Four hours and scrap materials produced something that moves through space and avoids obstacles.",
+      "Four hours and scrap materials produced something that moves through space and avoids obstacles.",
     ],
   },
 
   // ── Professional Experience ──────────────────────────────────────────────────
   {
+    slug: "neuraville",
+    category: "professional",
+    title: "Solutions Engineer, Neuraville",
+    summary:
+      "Solutions engineer at Neuraville, the company behind FEAGI and Neurorobotics Studio. I build robot behaviours out of spiking neural networks, and the demos that show them.",
+    tags: ["Robotics", "FEAGI", "Spiking Neural Networks", "MuJoCo", "Python", "Computer Vision"],
+    timeframe: "July 2026–Present",
+    preview: { type: "image", src: "/projects/neuraville/thumb.jpg", alt: "A simulated white robot arm reaching down to place a wooden brick on a black mat" },
+    links: { article: "/projects/jenga-mimic" },
+    body: [
+      "I have worked at Neuraville as a solutions engineer since July 2026. Neuraville makes FEAGI, an open-source engine for controlling robots with spiking neural networks, and Neurorobotics Studio, the desktop app for building and testing those brains.",
+      "The largest so far is Jenga Mimic: a simulated robot arm that copies layouts of wooden bricks and rebuilds them from memory, run by a brain of about 240,000 neurons. The full write-up is linked above.",
+    ],
+  },
+  {
     slug: "wj-beitler",
     category: "professional",
-    title: ".NET MAUI Developer & IT Analyst — W.J. Beitler",
+    title: ".NET MAUI Developer & IT Analyst, W.J. Beitler",
     summary:
       "App developer and IT analyst at W.J. Beitler, a trucking company. Building mobile interfaces in .NET MAUI and maintaining internal systems.",
     tags: [".NET MAUI", "SQL", "Mobile Development", "C#", "IT"],
     timeframe: "2025–Present",
     preview: { type: "image", src: "/projects/wj-beitler/thumb.jpg", alt: "W.J. Beitler app screenshot" },
-    media: [{ type: "video", src: "/projects/wj-beitler/demo.mp4" }],
     body: [
       "I work at W.J. Beitler as a .NET MAUI developer and IT analyst. W.J. Beitler is a trucking company. I have built two apps that are currently in production.",
       "On the development side I write XAML pages and UI components, integrate custom libraries, and use SQL Management Studio to track operational data. I also wrote batch tools to automate ADB device connections for the team.",
@@ -529,7 +540,7 @@ const PROJECTS: Project[] = [
   {
     slug: "clayze-ta",
     category: "professional",
-    title: "Teaching Assistant — Clayze Program",
+    title: "Teaching Assistant, Clayze Program",
     summary:
       "Full-time Teaching Assistant for a joint CMU and Chatham University immersive media program from 2022 to 2024.",
     tags: ["Electronics", "3D", "Physical Computing", "Installation"],
@@ -542,14 +553,13 @@ const PROJECTS: Project[] = [
     body: [
       "Full-time TA for two years on a joint program between Carnegie Mellon's Frank-Ratchye Studio for Creative Inquiry and Chatham University's Extended Reality Technology Center.",
       "Supported students building 3D modeling tools using the Clayze package across Intel RealSense cameras, LookingGlass holographic displays, Arduino, and Meta Quest headsets.",
-      "Teaching technical systems to beginners is mostly a translation problem. Two years of that work changed how I explain and build things.",
     ],
   },
   {
     slug: "projection-mapping-rave",
     category: "one-day",
     keepAudio: true,
-    title: "Projection Mapping — Disuko Rave",
+    title: "Projection Mapping, Disuko Rave",
     summary:
       "Live projection visuals for a Disuko Music rave, built in TouchDesigner using existing brand assets.",
     tags: ["TouchDesigner", "Projection Mapping", "Live Performance"],
@@ -558,19 +568,18 @@ const PROJECTS: Project[] = [
     body: [
       "My friend Angelo hosted a rave and asked me to run the visual environment. The brief was to use existing Disuko brand art rather than designing from scratch.",
       "I built a real-time system in TouchDesigner that remixed and animated the artwork, synchronized to the room audio.",
-      "Live visual work means making decisions in real time in front of people. The system has to be stable and flexible at the same time.",
     ],
   },
   {
     slug: "projection-mapping-show",
     category: "professional",
     keepAudio: true,
-    title: "Projection Mapping — Library Show",
+    title: "Projection Mapping, Library Show",
     summary:
       "Large-scale projection show on the front of the university library, curating and displaying student artwork at architectural scale.",
     tags: ["TouchDesigner", "Projection Mapping", "Live Performance"],
     preview: { type: "image", src: "/projects/projection-mapping-show/CoverImage.png", alt: "Library projection show" },
-    media: [{ type: "video", src: "/projects/projection-mapping-show/20240419_010326000_iOS.mov" }],
+    media: [{ type: "video", src: "/projects/projection-mapping-show/demo.mp4" }],
     body: [
       "I ran a projection show on the front facade of the university library as part of my role with the Immersive Media department.",
       "The job had two parts: curating student artwork from across the department and preparing it for architectural scale, then managing the technical setup and operation of the show itself.",
@@ -597,7 +606,6 @@ const PROJECTS: Project[] = [
     body: [
       "Hired to photoscan a collection of African artifacts and produce 3D models for archival and research use. The collection included a three-headed helmet mask, a cultivators staff, and several other pieces.",
       "Each object was photographed from hundreds of angles, processed into a point cloud, and reconstructed as a textured mesh. Polycam handled capture and processing. Blender handled cleanup, UV unwrapping, and retexturing. Deliverables went out in FBX, GLB, PLY, and STL.",
-      "Accuracy matters more than usual when the models become a long-term record of culturally significant objects.",
     ],
   },
 ];

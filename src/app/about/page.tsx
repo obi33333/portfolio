@@ -42,7 +42,7 @@ export default function AboutPage() {
         </section>
         <figure>
           <Image
-            src="/headshots/R5__2100.jpg"
+            src="/headshots/R5__2100_graded.jpg"
             alt="Obadiah Bernstein outdoors in a plaid shirt"
             width={800}
             height={1200}
