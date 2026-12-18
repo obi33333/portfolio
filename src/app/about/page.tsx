@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
+import HeadshotExpand from "@/components/HeadshotExpand";
 
 export const metadata: Metadata = {
   title: "About | Obadiah Bernstein",
@@ -41,11 +41,10 @@ export default function AboutPage() {
           </p>
         </section>
         <figure>
-          <Image
+          <HeadshotExpand
             src="/headshots/R5__2100_graded.jpg"
             alt="Obadiah Bernstein outdoors in a plaid shirt"
-            width={800}
-            height={1200}
+            credit="Shot by Liam Lyons"
             priority
           />
         </figure>

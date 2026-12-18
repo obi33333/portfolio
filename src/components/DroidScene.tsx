@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -29,9 +29,13 @@ const EYE_ON = new THREE.Color(1, 1, 0.96);
 const EYE_OFF = new THREE.Color(0.33, 0.34, 0.36);
 const clamp = THREE.MathUtils.clamp;
 
+const noSubscribe = () => () => {};
+
 type Props = {
   /** Text shown in the corner until the visitor drags, or for one minute. */
   hint?: string;
+  /** The same, for touch screens. */
+  touchHint?: string;
   className?: string;
 };
 
@@ -39,12 +43,15 @@ type Props = {
  * T0-B1 on display. Every movement is a real joint turning inside its real limits, with the feet
  * planted: the head follows the cursor (yaw, pitch, tilt), the knees bend, the tail balances, the
  * hands fidget, the eyes blink. Stroke his head and he settles into it. Click him and he waves; drag sideways to turn him, down to make him crouch.
+ * Press the power button on top of his tail and he goes to sleep for a few seconds.
  * With reduced motion requested, he stands still.
  */
-export default function DroidScene({ hint, className }: Props) {
+export default function DroidScene({ hint, touchHint, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [hintVisible, setHintVisible] = useState(true);
+  // True on touch screens. Read this way so the server and the first paint agree (both say no).
+  const touch = useSyncExternalStore(noSubscribe, () => window.matchMedia("(pointer: coarse)").matches, () => false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setHintVisible(false), 60_000);
@@ -282,6 +289,30 @@ export default function DroidScene({ hint, className }: Props) {
     let crouchDrag = 0;
     let waveStart = -10;
 
+    // ---- The power button on top of his tail pod. Press it and he powers down for a few seconds, then wakes.
+    const SLEEP_IN = 1.5; // seconds to droop
+    const SLEEP_WAKE = 5.2; // when he starts to come back
+    const SLEEP_OUT = 1.1; // seconds to straighten up
+    let sleepStart = -100;
+    const asleep = () => clock.elapsedTime - sleepStart < SLEEP_WAKE + SLEEP_OUT;
+    // An empty marker on the button, carried by the tail pod, so the button can be found wherever the tail is
+    const button = new THREE.Object3D();
+    button.position.copy(point([-215.5, 0, 263])).sub(point(joints.tail_lift.def.at));
+    joints.tail_lift.group.add(button);
+    const buttonPos = new THREE.Vector3();
+    const buttonAt = { x: 0, y: 0, r: 0, shown: false };
+    const ray = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    /** True when this point on the page is on the button and nothing of him is in front of it. */
+    const onButton = (x: number, y: number, slack = 1) => {
+      if (!buttonAt.shown || Math.hypot(x - buttonAt.x, y - buttonAt.y) > buttonAt.r * slack) return false;
+      const rect = renderer.domElement.getBoundingClientRect();
+      ndc.set(((buttonAt.x - rect.left) / rect.width) * 2 - 1, 1 - ((buttonAt.y - rect.top) / rect.height) * 2);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObject(rig, true)[0];
+      return !!hit && hit.point.distanceTo(button.getWorldPosition(buttonPos)) < 0.02;
+    };
+
     // Where his head is on the page, refreshed every frame
     const headAt = { x: 0, y: 0, r: 0 };
     const onHead = (x: number, y: number) => headAt.r > 0 && Math.hypot(x - headAt.x, y - headAt.y) < headAt.r;
@@ -314,6 +345,11 @@ export default function DroidScene({ hint, className }: Props) {
       drag.y = drag.startY = e.clientY;
       drag.startT = performance.now();
       drag.id = e.pointerId;
+      // On a touch screen there is no cursor to follow, so he looks at wherever he was last touched
+      if (e.pointerType !== "mouse") {
+        cursor.seen = true;
+        cursor.last = performance.now();
+      }
       renderer.domElement.setPointerCapture(e.pointerId);
       renderer.domElement.style.cursor = "grabbing";
       setHintVisible(false);
@@ -322,7 +358,15 @@ export default function DroidScene({ hint, className }: Props) {
       if (e.pointerId !== drag.id) return;
       // A click without a drag: he waves back
       const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
-      if (drag.on && !drag.pet && moved < 6 && performance.now() - drag.startT < 450) waveStart = clock.elapsedTime;
+      if (drag.on && moved < 6 && performance.now() - drag.startT < 450) {
+        const now = clock.elapsedTime;
+        const touch = e.pointerType !== "mouse";
+        if (asleep()) {
+          // Any tap while he is down wakes him early
+          if (now - sleepStart > SLEEP_IN) sleepStart = Math.min(sleepStart, now - SLEEP_WAKE);
+        } else if (onButton(e.clientX, e.clientY, touch ? 1.8 : 1)) sleepStart = now;
+        else if (!drag.pet) waveStart = now;
+      }
       drag.on = false;
       drag.pet = false;
       renderer.domElement.style.cursor = "grab";
@@ -419,6 +463,19 @@ export default function DroidScene({ hint, className }: Props) {
         headAt.x = hx;
         headAt.y = hy;
         headAt.r = rect.height * 0.15;
+        // The button on the page: its middle, and a radius about the size of the knob (never smaller than a fingertip)
+        button.getWorldPosition(buttonPos);
+        const buttonDepth = buttonPos.distanceTo(camera.position);
+        buttonPos.project(camera);
+        buttonAt.x = rect.left + ((buttonPos.x + 1) / 2) * rect.width;
+        buttonAt.y = rect.top + ((1 - buttonPos.y) / 2) * rect.height;
+        buttonAt.r = Math.max(14, (0.011 / (2 * buttonDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2))) * rect.height);
+        buttonAt.shown = true;
+        if (process.env.NODE_ENV !== "production") host.dataset.button = `${Math.round(buttonAt.x)},${Math.round(buttonAt.y)},${Math.round(buttonAt.r)}`;
+        if (!drag.on) {
+          const near = cursor.seen && Math.hypot(cursor.x - buttonAt.x, cursor.y - buttonAt.y) < buttonAt.r;
+          renderer.domElement.style.cursor = near ? "pointer" : "grab";
+        }
         // Petting: the pointer moving about on his head. It builds over a stroke or two and fades when the hand leaves.
         overHead = pointing && onHead(cursor.x, cursor.y);
         const stroking = overHead && cursor.speed > 6;
@@ -544,6 +601,45 @@ export default function DroidScene({ hint, className }: Props) {
           hand(s, index, middle, swing, thumbCurl, 7);
         }
 
+        // ---- Asleep: the button on his tail was pressed. Every joint eases to a slumped pose, he breathes slowly,
+        // and after a few seconds he straightens up and shakes himself awake. All inside the motors' limits.
+        const sl = t - sleepStart;
+        const ease = (u: number) => {
+          const c = clamp(u, 0, 1);
+          return c * c * (3 - 2 * c);
+        };
+        const doze = sl < SLEEP_WAKE + SLEEP_OUT ? ease(sl / SLEEP_IN) * (1 - ease((sl - SLEEP_WAKE) / SLEEP_OUT)) : 0;
+        if (doze > 0) {
+          const snore = Math.sin(t * 1.15) * doze;
+          const pose: Record<string, number> = {
+            head_pitch: -0.42 + snore * 0.03, neck_pitch: -0.2 + snore * 0.02, head_roll: 0.07, ear: -0.45, ear_r: 0.45,
+            tail_lift: -0.3 + snore * 0.01, left_hip_pitch: -0.07, right_hip_pitch: 0.07, left_knee: 0.14, right_knee: 0.14,
+            left_ankle: -0.07, right_ankle: -0.07,
+            // The arms go slack and hang toward the legs. Measured on the model, this pose leaves about 20 mm between
+            // forearm and thigh; much further (0.33 / 0.85) and the curled fingers touch.
+            L_shoulder: 0.2, R_shoulder: 0.2, L_elbow: 0.5, R_elbow: 0.5,
+          };
+          for (let i = 0; i < 4; i++) pose[`tail_pitch_${i}`] = -0.18;
+          for (const sd of ["L", "R"]) {
+            pose[`${sd}_f1a`] = pose[`${sd}_f2a`] = 0.4;
+            pose[`${sd}_f1b`] = pose[`${sd}_f2b`] = 0.3;
+            pose[`${sd}_th0`] = pose[`${sd}_th1`] = 0.3;
+          }
+          for (const name in joints) {
+            const j = joints[name];
+            j.goal += ((pose[name] ?? 0) - j.goal) * doze;
+            j.speed += (3 - j.speed) * doze; // slow and heavy on the way down
+          }
+          // Waking: a shake through tail, head and knees, and a double blink
+          if (sl > SLEEP_WAKE + 0.35 && shimmyStart < sleepStart) {
+            shimmyStart = t;
+            nextShimmy = t + 14 + Math.random() * 12;
+            blinkUntil = t + 0.12;
+            secondBlinkAt = t + 0.3;
+            nextBlink = t + 3;
+          }
+        }
+
         // ---- Blink: the eye lights go out for a moment, sometimes twice
         if (t > nextBlink) {
           blinkUntil = t + 0.11;
@@ -555,9 +651,12 @@ export default function DroidScene({ hint, className }: Props) {
           secondBlinkAt = 0;
         }
         // Petted, the eye lights soften and he takes long, slow blinks
-        const shut = t < blinkUntil || (calm > 0.6 && Math.sin(t * 1.6) > 0.55);
+        // Powering down they flicker once, then stay dark until he wakes
+        const flicker = sl > 0.25 && sl < 0.4;
+        const shut = doze > 0.45 || t < blinkUntil || (calm > 0.6 && Math.sin(t * 1.6) > 0.55);
+        if (flicker) blinkUntil = Math.max(blinkUntil, t + 0.05);
         eyeMaterial.emissive.copy(shut ? EYE_OFF : EYE_ON);
-        eyeMaterial.emissiveIntensity = shut ? 0.15 : 1 - calm * 0.35;
+        eyeMaterial.emissiveIntensity = shut ? 0.15 * (1 - doze * 0.8) : 1 - calm * 0.35;
         eyeMaterial.color.set(shut ? 0x55575c : 0xf2f2ea);
       }
 
@@ -658,7 +757,7 @@ export default function DroidScene({ hint, className }: Props) {
           aria-hidden="true"
           style={{ opacity: hintVisible ? 1 : 0, transition: "opacity 1.2s ease" }}
         >
-          {hint}
+          {touch && touchHint ? touchHint : hint}
         </p>
       )}
     </>

@@ -37,15 +37,15 @@ export const ALBUM = {
       artists: ["moe", "Harley", "disuko", "honeytea"],
       description:
         "Written as a conversation between an old tree and a young tree. Combines EDM production with analog techniques and instruments.",
-      src: "/album/tracks/Song For The Trees.wav",
-      format: "wav",
+      src: "/album/tracks/Song For The Trees.mp3",
+      format: "mp3",
     },
     {
       title: "Phone Call / Voicemail",
       description:
         "An interlude created using a custom VST I programmed that lets me define harmonic ratios on sine waves.",
-      src: "/album/tracks/Phone call-Voicemail.wav",
-      format: "wav",
+      src: "/album/tracks/Phone call-Voicemail.mp3",
+      format: "mp3",
     },
     {
       title: "Graduation Song",
@@ -60,8 +60,8 @@ export const ALBUM = {
       artists: ["liam", "fawn"],
       description:
         "Came from a late-night session at 412 Studios where we were experimenting without intending to make a full song.",
-      src: "/album/tracks/Lost Meaning.wav",
-      format: "wav",
+      src: "/album/tracks/Lost Meaning.mp3",
+      format: "mp3",
     },
     {
       title: "Nonexistent Interlude",
@@ -76,8 +76,8 @@ export const ALBUM = {
       artists: ["fawn", "disuko"],
       description:
         "A full remake of one of my favorite songs, recreated just for fun.",
-      src: "/album/tracks/HomeSwitcher.wav",
-      format: "wav",
+      src: "/album/tracks/HomeSwitcher.mp3",
+      format: "mp3",
       isBonus: true,
     },
     {
@@ -93,8 +93,8 @@ export const ALBUM = {
       title: "Glowing Screens",
       artists: ["fawn", "disuko"],
       description: "My first attempt at creating botanica-inspired music.",
-      src: "/album/tracks/Glowing Screens.wav",
-      format: "wav",
+      src: "/album/tracks/Glowing Screens.mp3",
+      format: "mp3",
       isBonus: true,
     },
     {

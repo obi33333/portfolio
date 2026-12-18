@@ -35,7 +35,7 @@ const PROJECTS: Project[] = [
     title: "Harmonic Hues",
     summary:
       "A real-time audio-reactive painterly visualizer built in TouchDesigner.",
-    tags: ["TouchDesigner", "Audio Visualization", "Creative Coding", "Animation", "Installation", "Prototyping"],
+    tags: ["TouchDesigner"],
     preview: { type: "image", src: "/projects/harmonic-hues/cover.jpg", alt: "Harmonic Hues visualizer still" },
     media: [{ type: "video", src: "/projects/harmonic-hues/demo.mp4" }],
     body: [
@@ -48,7 +48,7 @@ const PROJECTS: Project[] = [
     title: "CRT Game",
     summary:
       "A plant growth simulation running on three CRT televisions. Passersby press a physical button to grow a shared digital plant.",
-    tags: ["Unity", "Game Dev", "Physical Computing", "Installation", "Animation"],
+    tags: ["Unity"],
     preview: { type: "image", src: "/projects/crt-game/thumb.jpg", alt: "A low-poly plant pot glowing orange on a CRT screen" },
     media: [{ type: "gif", src: "/projects/crt-game/demo.mp4" }],
     body: [
@@ -62,7 +62,7 @@ const PROJECTS: Project[] = [
     title: "Desktop Pet",
     summary:
       "A custom Shimeji desktop companion based on Oba, a personal doodle character. Adapted from a 2000s Japanese desktop pet application.",
-    tags: ["Animation", "Creative Coding"],
+    tags: [],
     preview: { type: "image", src: "/projects/desktop-pet/thumb2.jpg", alt: "The desktop pet walking across a laptop screen" },
     media: [{ type: "video", src: "/projects/desktop-pet/demo.mp4" }],
     body: [
@@ -77,7 +77,7 @@ const PROJECTS: Project[] = [
     title: "Custom Lively Wallpapers",
     summary:
       "A desktop wallpaper with built-in Spotify controls and a diegetic clock, extended from an open-source Lively Wallpaper using Three.js.",
-    tags: ["3D", "Creative Coding", "Prototyping"],
+    tags: [],
     preview: { type: "image", src: "/projects/custom-lively-wallpapers/cover.png", alt: "Living room wallpaper preview" },
     media: [{ type: "video", src: "/projects/custom-lively-wallpapers/demo.mp4" }],
     body: [
@@ -92,7 +92,7 @@ const PROJECTS: Project[] = [
     title: "Indie Film Project",
     summary:
       "A short Blender animation series about fish flying through open sky. Made early in my 3D journey using free Sketchfab models.",
-    tags: ["Blender", "3D", "Animation", "VFX"],
+    tags: ["Blender"],
     preview: { type: "image", src: "/projects/indy-film/thumb.jpg", alt: "Two striped fish drifting over brick rooftops, with a VHS overlay" },
     media: [
       { type: "gif", src: "/projects/indy-film/birds.mp4" },
@@ -109,7 +109,7 @@ const PROJECTS: Project[] = [
     title: "Live Texture Painting",
     summary:
       "A live texture painting experiment using real watercolor and a webcam as input to Blender. Physical brushwork applied to 3D models in real time.",
-    tags: ["Blender", "3D", "Creative Coding", "Prototyping"],
+    tags: ["Blender"],
     preview: { type: "gif", src: "/projects/live-texture-painting/demo.mp4" },
     media: [
       { type: "video", src: "/projects/live-texture-painting/timelapse.mp4" },
@@ -128,7 +128,7 @@ const PROJECTS: Project[] = [
     title: "Pinball Game",
     summary:
       "A pinball game where force sensing resistors let players use physical pressure on the flippers. Built in Unity with Arduino hardware.",
-    tags: ["Unity", "Electronics", "Physical Computing", "Game Dev", "Installation", "Prototyping"],
+    tags: ["Unity", "Electronics", "Arduino"],
     preview: { type: "image", src: "/projects/pinball-game/thumb.jpg", alt: "The pinball game on an upright screen under a red light" },
     media: [{ type: "video", src: "/projects/pinball-game/demo.mp4" }],
     body: [
@@ -143,7 +143,7 @@ const PROJECTS: Project[] = [
     title: "Poems",
     summary:
       "A series of Blender renders paired with original poetry and music composed in FL Studio.",
-    tags: ["Blender", "3D", "Animation", "VFX"],
+    tags: ["Blender", "Premiere Pro", "FL Studio"],
     preview: { type: "image", src: "/projects/poems/thumb.jpg", alt: "A figure standing among asteroids, from the first poem" },
     media: [
       { type: "video", src: "/projects/poems/demo.mp4", caption: "Poem 1", poster: "/projects/poems/thumb.jpg" },
@@ -161,7 +161,7 @@ const PROJECTS: Project[] = [
     title: "Renders",
     summary:
       "A personal collection of Blender renders from college, from early experiments through polished stills and a LookingGlass holographic diorama.",
-    tags: ["Blender", "3D", "Animation"],
+    tags: ["Blender"],
     preview: { type: "image", src: "/projects/renders/preview.png", alt: "Oba character render" },
     media: [
       {
@@ -208,7 +208,7 @@ const PROJECTS: Project[] = [
     title: "Rotoscope",
     summary:
       "A rotoscoped animation made in Blender's Grease Pencil system during sophomore year. Frame-by-frame work inside a 3D environment.",
-    tags: ["Blender", "Animation"],
+    tags: ["Blender"],
     preview: { type: "image", src: "/projects/rotoscope/cover.png", alt: "Rotoscope animation still" },
     media: [{ type: "gif", src: "/projects/rotoscope/demo.mp4" }],
     body: [
@@ -223,7 +223,7 @@ const PROJECTS: Project[] = [
     title: "Tell Me What's Real",
     summary:
       "The music video for a song I made with Angelo Licavoli (Disuko), built in After Effects, Premiere Pro, TouchDesigner and Blender.",
-    tags: ["Blender", "TouchDesigner", "Animation", "Music Video", "Audio Visualization", "VFX"],
+    tags: ["Blender", "TouchDesigner", "After Effects", "Premiere Pro"],
     preview: { type: "image", src: "/projects/tell-me-whats-real/thumb.jpg", alt: "A white bone shape on black, from the music video" },
     media: [{ type: "video", src: "/projects/tell-me-whats-real/demo.mp4", poster: "/projects/tell-me-whats-real/thumb.jpg" }],
     body: [
@@ -237,7 +237,7 @@ const PROJECTS: Project[] = [
     title: "TouchDesigner Visualizers",
     summary:
       "A personal collection of audio visualizers built in TouchDesigner. Ongoing practice made in free time.",
-    tags: ["TouchDesigner", "Audio Visualization", "Creative Coding"],
+    tags: ["TouchDesigner"],
     preview: { type: "image", src: "/projects/touchdesigner-visualizers/cover.jpg", alt: "TouchDesigner visualizer still" },
     media: [{ type: "video", src: "/projects/touchdesigner-visualizers/demo.mp4" }],
     body: [
@@ -253,7 +253,7 @@ const PROJECTS: Project[] = [
     title: "Trust Fall",
     summary:
       "A live-cut music video performed in real time using TouchDesigner and Unity. Every cut was made live during the song.",
-    tags: ["TouchDesigner", "Unity", "Music Video", "Live Performance", "Animation", "Audio Visualization"],
+    tags: ["TouchDesigner", "Unity"],
     preview: { type: "image", src: "/projects/trust-fall/cover.jpg", alt: "Trust Fall music video still" },
     media: [{ type: "video", src: "/projects/trust-fall/demo.mp4" }],
     links: { youtube: "https://www.youtube.com/watch?v=ppWb32owQPo" },
@@ -269,7 +269,7 @@ const PROJECTS: Project[] = [
     title: "Oscilloscope",
     summary:
       "A custom VST in FL Studio that converts stereo audio into XY coordinates and draws it on a real oscilloscope in real time.",
-    tags: ["Audio Visualization", "Creative Coding", "Animation", "Prototyping"],
+    tags: ["FL Studio"],
     preview: { type: "gif", src: "/projects/oscilloscope/preview.mp4" },
     media: [
       { type: "gif", src: "/projects/oscilloscope/preview.mp4" },
@@ -289,7 +289,7 @@ const PROJECTS: Project[] = [
     title: "Aces Wired",
     summary:
       "A short film about four gambling addicts who must expose a rigged poker system to survive. Made senior year at Chatham University.",
-    tags: ["Blender", "3D", "Animation", "VFX"],
+    tags: ["Blender", "After Effects", "Premiere Pro"],
     timeframe: "Senior year, Chatham University",
     preview: { type: "image", src: "/projects/aces-wired/cover.jpg", alt: "Aces Wired film still" },
     media: [{ type: "video", src: "/projects/aces-wired/demo.mp4", poster: "/projects/aces-wired/poster.jpg" }],
@@ -310,7 +310,7 @@ const PROJECTS: Project[] = [
     title: "Are You Engaged?",
     summary:
       "A multi-screen installation across three stacked CRT televisions. Satirical and direct commentary on media consumption and online echo chambers.",
-    tags: ["TouchDesigner", "Installation", "VFX"],
+    tags: ["TouchDesigner", "After Effects", "Premiere Pro"],
     preview: { type: "image", src: "/projects/are-you-engaged/cover.jpg", alt: "Are You Engaged installation still" },
     media: [{ type: "image", src: "/projects/are-you-engaged/cover.jpg", alt: "Are You Engaged installation still" }],
     links: { youtube: "https://www.youtube.com/watch?v=XI30lZMrOoA", filmfreeway: "https://filmfreeway.com/AREYOUENGAGED" },
@@ -331,7 +331,7 @@ const PROJECTS: Project[] = [
     title: "Handmade Animations",
     summary:
       "Frame-by-frame hand animation made for a handmade animation course. No digital assist.",
-    tags: ["Animation"],
+    tags: [],
     preview: { type: "image", src: "/projects/handmade-animations/cover.jpg", alt: "Handmade animation still" },
     media: [{ type: "video", src: "/projects/handmade-animations/demo.mp4", poster: "/projects/handmade-animations/poster.jpg" }],
     body: [
@@ -345,7 +345,7 @@ const PROJECTS: Project[] = [
     title: "SciFi VFX",
     summary:
       "A Blender VFX composite integrating a Mixamo character into live footage. Made third year as a personal skills push.",
-    tags: ["Blender", "Animation", "VFX"],
+    tags: ["Blender"],
     preview: { type: "gif", src: "/projects/vfx-kill-robot/demo.mp4" },
     media: [{ type: "gif", src: "/projects/vfx-kill-robot/maniacSMALL.mp4" }],
     body: [
@@ -359,7 +359,7 @@ const PROJECTS: Project[] = [
     title: "VFX Spaceship",
     summary:
       "A sci-fi VFX sequence built in Blender. High-production-value environments with a handheld, grounded feel.",
-    tags: ["Blender", "3D", "Animation", "VFX"],
+    tags: ["Blender"],
     preview: { type: "image", src: "/projects/vfx-spaceship/thumb.jpg", alt: "Streaks of light through a spaceship cockpit window" },
     media: [{ type: "gif", src: "/projects/vfx-spaceship/demo.mp4" }],
     body: [
@@ -374,7 +374,7 @@ const PROJECTS: Project[] = [
     category: "robotics",
     title: "T0-B1",
     summary: "Otherwise known as Toby. A small walking droid I am designing and building myself. He has 34 servos and 163 printed parts, and the parts are printing now.",
-    tags: ["Robotics", "3D Printing"],
+    tags: ["Robotics", "FEAGI", "Blender", "3D Printing"],
     timeframe: "In progress",
     preview: { type: "image", src: "/projects/t0-b1/side.jpg", alt: "Side view of the T0-B1 droid" },
     body: [],
@@ -385,7 +385,7 @@ const PROJECTS: Project[] = [
     title: "Jenga Mimic",
     summary:
       "A simulated robot arm that copies layouts of wooden bricks and rebuilds them from memory, run by a spiking neural brain of about 240,000 neurons. Built at Neuraville.",
-    tags: ["Robotics", "FEAGI", "Spiking Neural Networks", "Computer Vision", "MuJoCo", "Python", "Simulation"],
+    tags: ["Robotics", "FEAGI", "Python", "Computer Vision"],
     timeframe: "December 2026",
     preview: { type: "image", src: "/projects/jenga-mimic/hero.jpg", alt: "Simulated robot arm placing a wooden brick" },
     body: [],
@@ -396,7 +396,7 @@ const PROJECTS: Project[] = [
     title: "Home System",
     summary:
       "A voice assistant called Oba that runs on my own computers, animated light shows, dashboards on three screens, and lights that dim when I raise a hand.",
-    tags: ["Home Automation", "Home Assistant", "Voice Assistant", "Local LLM", "Python", "FEAGI", "Computer Vision"],
+    tags: ["Python", "FEAGI", "Computer Vision"],
     timeframe: "July to November 2026",
     preview: { type: "image", src: "/projects/home-system/thumb.jpg", alt: "A cartoon character rising from the bottom edge of a dashboard screen" },
     body: [],
@@ -407,7 +407,7 @@ const PROJECTS: Project[] = [
     title: "Haptic Alarm System (Capstone)",
     summary:
       "Senior immersive media thesis: a haptic alarm system to replace audio alerts in medical environments where alarm fatigue is a real problem.",
-    tags: ["Electronics", "Physical Computing", "Prototyping", "Robotics", "C++", "C#", ".NET", ".NET MAUI", "SQL"],
+    tags: ["Electronics", "Arduino", "3D Printing", "C#", ".NET MAUI"],
     timeframe: "Senior year thesis, Chatham University",
     preview: { type: "image", src: "/projects/capstone/FobsInChargingStation.jpg", alt: "Three blue fobs sitting in their 3D-printed charging dock" },
     media: [
@@ -429,7 +429,7 @@ const PROJECTS: Project[] = [
     title: "Clocky, Alarm Clock R&D",
     summary:
       "Mechanical engineering internship with Clocky, developing a next-generation consumer alarm clock through hardware prototyping.",
-    tags: ["Electronics", "Prototyping", "Robotics"],
+    tags: ["Electronics", "Robotics"],
     preview: { type: "image", src: "/projects/clocky-internship/coverimage.png", alt: "Clocky prototype photo" },
     media: [{ type: "video", src: "/projects/clocky-internship/demo.mp4" }],
     body: [
@@ -444,7 +444,7 @@ const PROJECTS: Project[] = [
     title: "Jimmy",
     summary:
       "A machine learning robot built around homeostasis. Uses a solar panel and photocell to seek light and self-sustain.",
-    tags: ["Electronics", "Robotics", "Machine Learning"],
+    tags: ["Electronics", "Robotics"],
     preview: { type: "image", src: "/projects/jimmy/thumb.jpg", alt: "A small wheeled robot towing a toy past a cat" },
     media: [{ type: "video", src: "/projects/jimmy/demo.mp4", poster: "/projects/jimmy/thumb.jpg" }],
     body: [
@@ -459,7 +459,7 @@ const PROJECTS: Project[] = [
     title: "Knights of Isiah",
     summary:
       "A custom Raspberry Pi multitool built for a friend, with RFID scanning, a virtual pet, infrared cloning, and a frequency reader.",
-    tags: ["Electronics", "Physical Computing", "Prototyping", "Robotics"],
+    tags: ["Electronics", "Raspberry Pi"],
     preview: { type: "image", src: "/projects/knights-of-isiah/cover.png", alt: "Knights of Isiah device photo" },
     media: [
       { type: "video", src: "/projects/knights-of-isiah/doc1.mp4" },
@@ -478,7 +478,7 @@ const PROJECTS: Project[] = [
     title: "Plunter",
     summary:
       "A robot that reads houseplant soil moisture and speaks it out loud through an AI voice model trained on a professor's voice.",
-    tags: ["Electronics", "Physical Computing", "Machine Learning", "Installation", "Prototyping", "Robotics"],
+    tags: ["Robotics", "Electronics", "Arduino", "Raspberry Pi"],
     preview: { type: "image", src: "/projects/plunter/thumb.jpg", alt: "The purple Plunter robot holding a houseplant" },
     media: [
       { type: "video", src: "/projects/plunter/clip2.mp4" },
@@ -496,7 +496,7 @@ const PROJECTS: Project[] = [
     title: "Trash Bot",
     summary:
       "A functional robot built in four hours from cardboard, ultrasonic sensors, and an Arduino. The solar panel actually works.",
-    tags: ["Electronics", "Robotics", "Physical Computing", "Prototyping"],
+    tags: ["Robotics", "Electronics", "Arduino"],
     preview: { type: "video", src: "/projects/trash-bot/demo.mp4" },
     media: [{ type: "video", src: "/projects/trash-bot/demo.mp4" }],
     body: [
@@ -513,7 +513,7 @@ const PROJECTS: Project[] = [
     title: "Solutions Engineer, Neuraville",
     summary:
       "Solutions engineer at Neuraville, the company behind FEAGI and Neurorobotics Studio. I build robot behaviours out of spiking neural networks, and the demos that show them.",
-    tags: ["Robotics", "FEAGI", "Spiking Neural Networks", "MuJoCo", "Python", "Computer Vision"],
+    tags: ["Robotics", "FEAGI", "Python"],
     timeframe: "July 2026–Present",
     preview: { type: "image", src: "/projects/neuraville/thumb.jpg", alt: "A simulated white robot arm reaching down to place a wooden brick on a black mat" },
     links: { article: "/projects/jenga-mimic" },
@@ -528,7 +528,7 @@ const PROJECTS: Project[] = [
     title: ".NET MAUI Developer & IT Analyst, W.J. Beitler",
     summary:
       "App developer and IT analyst at W.J. Beitler, a trucking company. Building mobile interfaces in .NET MAUI and maintaining internal systems.",
-    tags: [".NET MAUI", "SQL", "Mobile Development", "C#", "IT"],
+    tags: [".NET MAUI", "C#"],
     timeframe: "2025–Present",
     preview: { type: "image", src: "/projects/wj-beitler/thumb.jpg", alt: "W.J. Beitler app screenshot" },
     body: [
@@ -543,7 +543,7 @@ const PROJECTS: Project[] = [
     title: "Teaching Assistant, Clayze Program",
     summary:
       "Full-time Teaching Assistant for a joint CMU and Chatham University immersive media program from 2022 to 2024.",
-    tags: ["Electronics", "3D", "Physical Computing", "Installation"],
+    tags: ["Electronics", "Arduino"],
     timeframe: "2022–2024",
     preview: { type: "image", src: "/projects/clayze-ta/thumb.jpg", alt: "Clayze program in session" },
     media: [{ type: "gif", src: "/projects/clayze-ta/demo.mp4" }],
@@ -562,7 +562,7 @@ const PROJECTS: Project[] = [
     title: "Projection Mapping, Disuko Rave",
     summary:
       "Live projection visuals for a Disuko Music rave, built in TouchDesigner using existing brand assets.",
-    tags: ["TouchDesigner", "Projection Mapping", "Live Performance"],
+    tags: ["TouchDesigner", "Projection Mapping"],
     preview: { type: "image", src: "/projects/projection-mapping-rave/thumb.jpg", alt: "Projection mapping at the Disuko rave" },
     media: [{ type: "video", src: "/projects/projection-mapping-rave/demo.mp4" }],
     body: [
@@ -577,7 +577,7 @@ const PROJECTS: Project[] = [
     title: "Projection Mapping, Library Show",
     summary:
       "Large-scale projection show on the front of the university library, curating and displaying student artwork at architectural scale.",
-    tags: ["TouchDesigner", "Projection Mapping", "Live Performance"],
+    tags: ["TouchDesigner", "Projection Mapping"],
     preview: { type: "image", src: "/projects/projection-mapping-show/CoverImage.png", alt: "Library projection show" },
     media: [{ type: "video", src: "/projects/projection-mapping-show/demo.mp4" }],
     body: [
@@ -592,7 +592,7 @@ const PROJECTS: Project[] = [
     title: "The Olkes Collection",
     summary:
       "Photoscanned and retextured a collection of African artifacts, producing high-fidelity 3D models in multiple formats for archival and research.",
-    tags: ["3D"],
+    tags: ["Blender"],
     preview: { type: "image", src: "/projects/olkes-collection/preview.png", alt: "Three heads mask 3D render" },
     media: [
       { type: "gif", src: "/projects/olkes-collection/demo.mp4", caption: "Polycam scan preview, turntable render of the three heads mask" },

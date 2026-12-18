@@ -9,26 +9,26 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="contact-page">
-      <div className="work-text panel-walnut on-dark">
-        <div>
-          <p className="label">Contact</p>
-          <h1 className="display">Feel free to reach out.</h1>
-          <ul className="contact-lines">
-            <li>
-              <span>Email</span>
-              <a href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@gmail.com</a>
-            </li>
-            <li>
-              <span>Resume</span>
-              <a href="/Obadiah_Resume.pdf" download="Obadiah_Resume.pdf">Download the PDF</a>
-            </li>
-          </ul>
-        </div>
+      {/* The whole photo, full width, starting partway down the page. Its top is black, so the page above it is too. */}
+      <div className="contact-cat">
+        {/* A copy of cat.png with the grainy dark background smoothed. Served as is, so it is not recompressed. */}
+        <Image src="/cat-smooth.webp" alt="A cat on a rug, looking straight up" fill sizes="100vw" priority unoptimized />
       </div>
-      <div className="contact-photo">
-        <Image src="/cat.png" alt="A cat" fill sizes="(max-width: 760px) 100vw, 58vw" priority />
-        <small>shot by Liam Lyons</small>
+
+      {/* The details sit in the black above the cat, where the cat is looking */}
+      <div className="contact-text on-dark">
+        <p className="label">Contact</p>
+        <h1 className="display">Get in touch</h1>
+        <p className="contact-say">I like hearing what other people are building.</p>
+        <a className="contact-email" href="mailto:Bernsteinobadiah@gmail.com">
+          Bernsteinobadiah@gmail.com
+        </a>
+        <a className="contact-resume" href="/Obadiah_Resume.pdf" download="Obadiah_Resume.pdf">
+          Download resume
+        </a>
       </div>
+
+      <small className="contact-credit">shot by Liam Lyons</small>
     </main>
   );
 }

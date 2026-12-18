@@ -123,7 +123,7 @@ export default function CapstonePage() {
         <p>
           There is a real paradox here. Manufacturers design the loudest possible alarms to reduce
           liability if an alert is missed. In doing so, they create an environment where critical
-          alerts are more likely to be missed. I found this problem genuinely worth trying to solve.
+          alerts are more likely to be missed.
         </p>
         <p>
           The path forward, as I saw it, had three parts: allow nurses to fine tune monitoring
@@ -292,13 +292,11 @@ export default function CapstonePage() {
         <SectionHeading>Results and What&rsquo;s Next</SectionHeading>
 
         <p>
-          I am pleased with what the system does. The fobs respond to real-time alarm events, the
-          pipeline from sensor to database to wearable works end to end, and the gyroscope leveling
-          and haptic feedback work as intended. Within the scope of two semesters, I think that is a
-          fair amount to accomplish.
+          The fobs respond to real-time alarm events, the pipeline from sensor to database to
+          wearable works end to end, and the gyroscope leveling and haptic feedback work as intended.
         </p>
         <p>
-          That said, I am clear-eyed about the gaps. The fob casing needs to get smaller. The
+          There are gaps. The fob casing needs to get smaller. The
           silicone coating is DIY and does not meet medical-grade standards. I would want custom PCBs
           to replace the hand-wired breakout boards, stronger haptic motors, and real medical API
           connections in place of the listener devices. I would also want to conduct proper playtests
@@ -306,12 +304,11 @@ export default function CapstonePage() {
         </p>
         <p>
           If I were starting over with what I know now, I would redesign the hardware from the
-          ground up. But that is how prototyping works, and I think the foundation here is worth
-          building on.
+          ground up.
         </p>
         <p>
           If you work in healthcare technology, medical device manufacturing, or NICU nursing and
-          this project interests you, I would love to hear from you.
+          this project interests you, <Link href="/contact">get in touch</Link>.
         </p>
 
         <Divider />
