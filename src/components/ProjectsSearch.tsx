@@ -55,7 +55,7 @@ export default function ProjectsSearch({ projects, categories, pinned }: Props) 
     const headerH = (document.querySelector("main")?.getBoundingClientRect().top ?? 0) + window.scrollY;
     const stageH = window.innerHeight - 56; // the album stage is the screen minus 56px
     let size = stageH * ALBUM_STILL.size;
-    if (window.innerWidth < 760) size = Math.min(size, window.innerWidth * ALBUM_STILL.phoneWidth);
+    size = Math.min(size, window.innerWidth * ALBUM_STILL.phoneWidth);
     const cx = window.innerWidth / 2 + stageH * ALBUM_STILL.dx;
     const cy = headerH + stageH / 2 + stageH * ALBUM_STILL.dy;
 
