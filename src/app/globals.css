@@ -348,7 +348,7 @@ dialog.headshot-dialog .headshot-full img { display: block; height: min(84vh, 13
 .album-flying { position: fixed; z-index: 91; margin: 0; max-width: none; object-fit: contain; will-change: transform; pointer-events: none; }
 /* The still shown on the album page until the 3D model is ready; same place and size as the model */
 .album-still { position: absolute; left: 50%; top: 50%; height: 85.3%; width: auto; max-width: none; aspect-ratio: 1; transform: translate(calc(-50% - 0.5dvh), calc(-50% - 1.4dvh)); pointer-events: none; }
-@media (max-width: 759px) { .album-still { height: min(85.3%, 96.9vw); } }
+.album-still { height: min(85.3%, 96.9vw); }
 @media (prefers-reduced-motion: reduce) { .pinned-cover img { transition: none; } }
 .pinned-text {
   display: flex;
@@ -591,5 +591,6 @@ dialog.headshot-dialog .headshot-full img { display: block; height: min(84vh, 13
 @media (min-width: 1700px) {
   html { font-size: 112.5%; }
 }
+
 
 

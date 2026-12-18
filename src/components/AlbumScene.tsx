@@ -15,7 +15,7 @@ type Side  = "A" | "B";
 const LABEL_WIDTH = 230;  // px kept free to the right of the rail for a title and its notes
 const RAIL_GAP    = 48;   // least distance, px, from the record's edge to the rail
 const EDGE        = 24;   // least distance, px, from the record to the left edge of the stage
-const LIST_BELOW  = 640;  // narrower than this (phones) the tracks are a list under the record instead
+const LIST_BELOW  = 900;  // narrower than this the record would get small and the labels cramped: the tracks become a list under it
 const SPREAD      = { A: 1.12, B: 0.8 }; // labels fan this many radii above and below the centre
 const ROW_MIN     = 46;   // least distance, px, between two labels
 
@@ -43,15 +43,23 @@ const A_RADII = [0.97, 0.90, 0.81, 0.72, 0.63, 0.52, 0.43];
 const B_RADII = [0.96, 0.83, 0.68, 0.53];
 
 /** Where everything goes, in px inside the stage, for a record measured at `m`. */
-function layOut(m: Measured, side: Side, count: number) {
+function layOut(m: Measured, side: Side, count: number, open: { index: number; height: number } | null) {
   const rail = Math.min(m.cx + m.r + Math.max(RAIL_GAP, m.r * 0.5), m.w - LABEL_WIDTH);
   const wide = m.w >= LIST_BELOW;
   // Labels fan out around the record's centre, never closer together than ROW_MIN, and stay on the stage
   const span = Math.min(Math.max(m.r * SPREAD[side], (ROW_MIN * (count - 1)) / 2), Math.max(60, (m.h - 136) / 2));
   const mid = Math.min(Math.max(m.cy, 56 + span), Math.max(56 + span, m.h - 80 - span));
   const radii = side === "A" ? A_RADII : B_RADII;
+  const gap = count > 1 ? (2 * span) / (count - 1) : 0;
+  const open_i = open ? open.index : count;
+  const push = open && open.index < count - 1 ? Math.max(0, 44 + open.height - gap) : 0;
+  const lift = Math.min(Math.max(0, mid + span + push + (open && open.index === count - 1 ? open.height : 0) - (m.h - 64)), Math.max(0, mid - span - 56));
   const rows = Array.from({ length: count }, (_, i) => {
-    const y = count > 1 ? mid - span + (2 * span * i) / (count - 1) : mid;
+    let y = count > 1 ? mid - span + (2 * span * i) / (count - 1) : mid;
+    // The playing track shows its notes under its title: the labels after it move down to make room,
+    // and the whole stack moves back up if that would run off the stage
+    y += i > open_i ? push : 0;
+    y -= lift;
     // The line leaves the record at this track's groove, heading straight for its label
     const dx = rail - m.cx;
     const dy = y - m.cy;
@@ -136,7 +144,7 @@ export default function AlbumScene() {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         // Phones only: step the camera back so the album fits the width. Wider screens are untouched.
-        baseZ = w < 760 ? 5 * Math.max(1, 0.88 / camera.aspect) : 5;
+        baseZ = 5 * Math.max(1, 0.88 / camera.aspect); // a stage narrower than it is tall: step back so the cover fits across
         if (phaseRef.current === "idle" || phaseRef.current === "opening") camera.position.z = baseZ;
         camera.updateProjectionMatrix();
       };
@@ -277,6 +285,13 @@ export default function AlbumScene() {
           const cxNatural = w / 2 + (recAt.x - shiftX) * k;
           const cxMax = w - LABEL_WIDTH - RAIL_GAP - R * k;
           wantX = Math.min(0, (cxMax - cxNatural) / k);
+        } else if (open && recordPivot) {
+          // List view: keep the record clear of the track list along the bottom of the stage
+          recordPivot.getWorldPosition(recAt);
+          const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+          const natural = h / 2 / (half * (baseZ - recAt.z));
+          const k = Math.min(natural, Math.max(70, h / 2 - 100) / recordRadius(), Math.max(70, w / 2 - 20) / recordRadius());
+          wantZ = recAt.z + h / 2 / (half * k);
         }
         const ease = Math.min(1, delta * 5);
         shiftX += (wantX - shiftX) * ease;
@@ -668,7 +683,11 @@ export default function AlbumScene() {
 
   const isOpen  = phase === "revealed" || phase === "playing";
   const tracks  = side === "A" ? ALBUM.tracks : ALBUM.bonusTracks;
-  const layout  = measured ? layOut(measured, side, tracks.length) : null;
+  // Height of the playing track's notes, estimated from their length (they wrap at about 32 characters a line)
+  const notes   = activeTrack !== null ? tracks[activeTrack]?.description : undefined;
+  const layout  = measured
+    ? layOut(measured, side, tracks.length, notes && activeTrack !== null ? { index: activeTrack, height: Math.ceil(notes.length / 32) * 21 + 8 } : null)
+    : null;
   const wide    = layout?.wide ?? false; // room beside the record for labels; otherwise the list below it
 
   return (
@@ -772,7 +791,7 @@ export default function AlbumScene() {
                   position:    "absolute",
                   left:        `${layout.rail}px`,
                   top:         `${ly}px`,
-                  transform:   "translateY(-50%)",
+                  transform:   "translateY(-12px)", // the title's middle sits on the line's end, whatever is under it
                   paddingLeft: "10px",
                   animation:   `fade-up 0.4s ease-out ${i * 0.07 + 0.35}s both`,
                 }}
