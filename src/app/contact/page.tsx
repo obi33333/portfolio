@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Contact | Obadiah Bernstein",
@@ -12,7 +11,11 @@ export default function ContactPage() {
       {/* The whole photo, full width, starting partway down the page. Its top is black, so the page above it is too. */}
       <div className="contact-cat">
         {/* A copy of cat.png with the grainy dark background smoothed. Served as is, so it is not recompressed. */}
-        <Image src="/cat-smooth.webp" alt="A cat on a rug, looking straight up" fill sizes="100vw" priority unoptimized />
+        <picture>
+          {/* Wide windows get a wider version of the photo (the rug continued out to both sides), so she is not zoomed in */}
+          <source media="(min-width: 1024px) and (min-aspect-ratio: 11/10)" srcSet="/cat-wide.webp" />
+          <img src="/cat-smooth.webp" alt="A cat on a rug, looking straight up" fetchPriority="high" />
+        </picture>
       </div>
 
       {/* The details sit in the black above the cat, where the cat is looking */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import MiniPlayer from "@/components/MiniPlayer";
 
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
@@ -49,6 +50,7 @@ export default function RootLayout({
             <span>Obadiah Bernstein</span>
           </footer>
         </div>
+        <MiniPlayer />
       </body>
     </html>
   );
