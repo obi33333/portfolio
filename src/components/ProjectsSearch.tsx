@@ -1,5 +1,6 @@
 "use client";
 
+import { closeAlbum } from "@/lib/albumPlayer";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export default function ProjectsSearch({ projects, categories, pinned }: Props) 
   const openAlbum = (e: React.MouseEvent) => {
     const img = coverRef.current;
     if (!img || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    closeAlbum(); // arriving this way always starts from the closed cover, even if it was opened earlier
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (flying.current.length) return e.preventDefault();
     e.preventDefault();

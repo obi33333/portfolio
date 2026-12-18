@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { albumAudio, albumOpened, albumState, markAlbumOpened, setNow, setOnStage } from "@/lib/albumPlayer";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -73,7 +74,7 @@ function layOut(m: Measured, side: Side, count: number, open: { index: number; h
 export default function AlbumScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef    = useRef<HTMLCanvasElement>(null);
-  const audioRef     = useRef<HTMLAudioElement>(null);
+  const audioRef     = useRef<HTMLAudioElement | null>(null); // the site-wide album audio, shared with the mini player
 
   const [phase,        setPhase]        = useState<Phase>("idle");
   const [activeTrack,  setActiveTrack]  = useState<number | null>(null);
@@ -81,6 +82,8 @@ export default function AlbumScene() {
   const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
   const [modelLoaded,  setModelLoaded]  = useState(false);
   const [measured,     setMeasured]     = useState<Measured | null>(null);
+  // True when the record was already taken out earlier in this visit: no closed cover, no "opening" this time
+  const [returning] = useState(albumOpened);
 
   const phaseRef       = useRef<Phase>("idle");
   const activeTrackRef = useRef<number | null>(null);
@@ -106,8 +109,32 @@ export default function AlbumScene() {
   const loadedForRef   = useRef("");         // URL whose buffer is in fwdBufRef/revBufRef
 
   const commitPhase = useCallback((p: Phase) => {
+    // Coming back to the album while a song is still playing from an earlier visit: once the record is
+    // out, pick that song up again (its side, its highlighted title) instead of showing nothing playing
+    const carried = albumState().now;
+    if (p === "revealed" && carried && activeTrackRef.current === null && audioRef.current && !audioRef.current.paused) {
+      sideRef.current = carried.side;
+      setSide(carried.side);
+      flipRef.current.target = carried.side === "B" ? Math.PI : 0;
+      activeTrackRef.current = carried.index;
+      setActiveTrack(carried.index);
+      p = "playing";
+    } else if (p === "revealed" && carried && activeTrackRef.current === null) {
+      setNow(null); // it was paused in the mini player: back here it simply is not playing
+    }
+    if (p === "revealed" || p === "playing") markAlbumOpened();
     phaseRef.current = p;
     setPhase(p);
+    setOnStage(p === "revealed" || p === "playing");
+  }, []);
+
+  // The audio element outlives this page. This runs before every other effect here.
+  useEffect(() => {
+    audioRef.current = albumAudio();
+    return () => {
+      setOnStage(false);
+      if (audioRef.current) audioRef.current.playbackRate = 1;
+    };
   }, []);
 
   const commitSide = useCallback((s: Side) => {
@@ -507,6 +534,17 @@ export default function AlbumScene() {
         }
       };
 
+      // Already opened earlier in this visit: put the record straight out, by running the opening to its last frame
+      if (albumOpened() && phaseRef.current === "idle") {
+        commitPhase("opening");
+        if (openingActions.length === 0) commitPhase("revealed");
+        openingActions.forEach((a) => {
+          a.timeScale = 1;
+          a.play();
+          a.time = Math.max(0, a.getClip().duration - 0.001);
+        });
+      }
+
       canvas.addEventListener("pointerdown", onPointerDown);
       canvas.addEventListener("pointermove", onPointerMove);
       canvas.addEventListener("pointerup",   onPointerUp);
@@ -622,6 +660,7 @@ export default function AlbumScene() {
         audio?.pause();
         activeTrackRef.current = null;
         setActiveTrack(null);
+        setNow(null);
         commitPhase("revealed");
         return;
       }
@@ -638,9 +677,11 @@ export default function AlbumScene() {
           audio.src = track.src;
           audio.load();
           audio.play().catch(() => {});
+          setNow({ side: sideRef.current, index: idx });
           loadScratchBuffer(track.src); // background-decode for Web Audio scratch
         } else {
-          audio.src = "";
+          audio.removeAttribute("src");
+          setNow(null);
         }
       }
     },
@@ -655,6 +696,7 @@ export default function AlbumScene() {
     audioRef.current?.pause();
     activeTrackRef.current = null;
     setActiveTrack(null);
+    setNow(null);
     if (phaseRef.current === "playing") commitPhase("revealed");
   }, [commitPhase, commitSide]);
 
@@ -696,10 +738,9 @@ export default function AlbumScene() {
       className="relative w-full overflow-hidden"
       style={{ height: "calc(100dvh - 56px)" }}
     >
-      <audio ref={audioRef} style={{ display: "none" }} />
 
       {/* ── Loading text — hidden once model resolves ─────────────────── */}
-      {!modelLoaded && (
+      {!modelLoaded && !returning && (
         // A still of the bagged cover, sized and placed where the 3D model appears, so nothing jumps when it loads
         // eslint-disable-next-line @next/next/no-img-element
         <img className="album-still" src="/album/cover-bagged.webp" alt="" aria-hidden="true" />
@@ -721,7 +762,7 @@ export default function AlbumScene() {
           click to open
         </p>
       )}
-      {phase === "opening" && (
+      {phase === "opening" && !returning && (
         <p
           className="absolute bottom-10 left-1/2 -translate-x-1/2 text-xs tracking-widest uppercase select-none pointer-events-none"
           style={{ color: "rgba(0,0,0,0.25)" }}
