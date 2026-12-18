@@ -53,7 +53,7 @@ function MediaItem({
   if (item.type === "video") {
     return (
       <div className="media-frame">
-        <video src={item.src} controls playsInline preload="metadata" muted={!keepAudio} />
+        <video src={item.src} controls playsInline preload="metadata" poster={item.poster} muted={!keepAudio} />
       </div>
     );
   }

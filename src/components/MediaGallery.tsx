@@ -23,7 +23,7 @@ export default function MediaGallery({
         {item.type === "gif" ? (
           <video key={item.src} src={item.src} autoPlay loop muted playsInline preload="auto" />
         ) : item.type === "video" ? (
-          <video key={item.src} src={item.src} controls playsInline preload="metadata" muted={!keepAudio} />
+          <video key={item.src} src={item.src} controls playsInline preload="metadata" poster={item.poster} muted={!keepAudio} />
         ) : (
           <Image src={item.src} alt={item.alt ?? title} width={1200} height={750} />
         )}

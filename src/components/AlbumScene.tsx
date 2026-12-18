@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { ALBUM } from "@/content/album";
 
 type Phase = "idle" | "opening" | "revealed" | "playing";
@@ -156,11 +157,14 @@ export default function AlbumScene() {
       modelGroup.rotation.z = -Math.PI / 2;
 
       // ── Load GLBs ─────────────────────────────────────────────────────────
+      // The .opt files are the same models with 2048 px WebP textures and Meshopt-compressed geometry
+      // (about 5 MB in all, down from 57 MB).
       const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
       const MODEL_PATHS = [
-        "/album/model/Parts/record.glb",
-        `/album/model/Parts/recordCase.glb?v=${Date.now()}`,
-        "/album/model/Parts/recordBag.glb",
+        "/album/model/Parts/record.opt.glb",
+        "/album/model/Parts/recordCase.opt.glb",
+        "/album/model/Parts/recordBag.opt.glb",
       ];
 
       type GLTF = { scene: THREE.Object3D; animations: THREE.AnimationClip[] };
