@@ -18,8 +18,9 @@ export default function Home() {
               I make robots and interactive projects that people want to play with.
             </h1>
             <p>
-              Solutions engineer at Neuraville, where I build brain-inspired control for robots. Also a .NET MAUI
-              developer and IT analyst at W.J. Beitler. Graduate of Chatham University in Immersive Media.
+              Solutions engineer at Neuraville, where I build robot brains out of spiking neural networks and move
+              them from simulation onto real hardware. Also a software engineer at W.J. Beitler. Graduate of Chatham
+              University in Immersive Media.
             </p>
           </div>
         </div>
@@ -100,8 +101,8 @@ export default function Home() {
           <span className="numeral" aria-hidden="true">03</span>
           <div>
             <p className="label">2025 to present</p>
-            <h2 className="display" id="beitler-title">.NET MAUI developer and IT analyst, W.J. Beitler</h2>
-            <p>W.J. Beitler is a trucking company. I have built four apps there that are in production.</p>
+            <h2 className="display" id="beitler-title">Software engineer, W.J. Beitler</h2>
+            <p>W.J. Beitler is a trucking company. I have built four mobile apps there that the warehouse staff use.</p>
             <Link className="more" href="/projects/wj-beitler">
               About the work
               <Arrow />
@@ -131,6 +132,10 @@ export default function Home() {
             <li>
               <span>Email</span>
               <a href="mailto:Bernsteinobadiah@gmail.com">Bernsteinobadiah@gmail.com</a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/obadiah-bernstein" target="_blank" rel="noreferrer">obadiah-bernstein</a>
             </li>
             <li>
               <span>Resume</span>
