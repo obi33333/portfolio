@@ -101,7 +101,7 @@ export default function Home() {
           <div>
             <p className="label">2025 to present</p>
             <h2 className="display" id="beitler-title">.NET MAUI developer and IT analyst, W.J. Beitler</h2>
-            <p>W.J. Beitler is a trucking company. I have built two apps there that are in production.</p>
+            <p>W.J. Beitler is a trucking company. I have built four apps there that are in production.</p>
             <Link className="more" href="/projects/wj-beitler">
               About the work
               <Arrow />
