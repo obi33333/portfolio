@@ -373,7 +373,7 @@ const PROJECTS: Project[] = [
     slug: "t0-b1",
     category: "robotics",
     title: "T0-B1",
-    summary: "Otherwise known as Toby. A small walking droid I am designing and building myself. He has 34 servos and 163 printed parts, and the parts are printing now.",
+    summary: "Otherwise known as Toby. A small walking droid I am designing and building myself. He has 34 servos and 163 printed parts, and every part is printed. Assembly has started.",
     tags: ["Robotics", "FEAGI", "Computer Vision", "Electronics", "Arduino", "Blender", "3D Printing"],
     timeframe: "In progress",
     preview: { type: "image", src: "/projects/t0-b1/side.jpg", alt: "Side view of the T0-B1 droid" },

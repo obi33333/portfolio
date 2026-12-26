@@ -47,8 +47,8 @@ export default function Home() {
         </div>
         <div className="entry-body">
           <p>
-            Toby is a small walking droid I am designing and building myself. That is him above. He is not
-            assembled yet: the parts are printing now, and the build log covers how the design got here.
+            Toby is a small walking droid I am designing and building myself. That is him above. Every
+            part is printed and I have started assembling him. The build log covers how the design got here.
           </p>
           <Link className="more" href="/projects/t0-b1">
             Read the build log
