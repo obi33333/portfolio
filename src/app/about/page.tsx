@@ -5,7 +5,7 @@ import HeadshotExpand from "@/components/HeadshotExpand";
 export const metadata: Metadata = {
   title: "About | Obadiah Bernstein",
   description:
-    "About Obadiah Bernstein: immersive media, creative technology and digital projects.",
+    "About Obadiah Bernstein: robotics, software and interactive projects.",
 };
 
 export default function AboutPage() {
@@ -22,6 +22,17 @@ export default function AboutPage() {
           <p>
             My name is Obadiah Bernstein. I make robots and interactive
             projects that people want to play with.
+          </p>
+          <p>
+            I work two jobs. At Neuraville I am a solutions engineer. I build
+            robot brains out of spiking neural networks, test them in
+            simulation and move them onto real hardware. I also led three
+            University of Pittsburgh capstone students through an inverse
+            kinematics project.
+          </p>
+          <p>
+            At W.J. Beitler, a trucking company, I am a software engineer. I
+            have built four mobile apps there that the warehouse staff use.
           </p>
           <p>
             I am a graduate of Chatham University. I majored in Immersive Media,

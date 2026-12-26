@@ -146,10 +146,10 @@ export default function DroidPage() {
 
       <div className="prose reading-inner">
         <p>
-          Toby is not built yet. The model above is the real design, down to every screw hole, and the final parts
-          started printing on 14 December 2026. He has 34 servos and 163 printed parts, and weighs about 2.3 kg in
-          the model. So far I have printed and tested hands and a set of test pieces.
-          Walking has only been tried in simulation.
+          Toby is not finished yet. The model above is the real design, down to every screw hole. All of the
+          parts are now printed and I have started putting him together. He has 34 servos and 163 printed parts,
+          and weighs about 2.3 kg in the model. Before the final prints I tested hands and a set of test pieces
+          on the bench. Walking has only been tried in simulation.
         </p>
         <p>
           I want to show how expressive a small robot can be when it is designed for it. That is why a robot this
@@ -345,8 +345,7 @@ export default function DroidPage() {
 
         <h2>Still to do</h2>
         <ul>
-          <li>Finish printing. Three plates are waiting on a charger board that has not arrived.</li>
-          <li>Assemble him.</li>
+          <li>Finish assembling him. Every part is printed and assembly has started.</li>
           <li>Weigh him, and measure current draw and battery life.</li>
           <li>Test how well the hands grip.</li>
           <li>Tighten the leg limits. Some leg poses still touch the tail.</li>
